@@ -1,0 +1,511 @@
+import SwiftUI
+
+// All factual content for Deep Blue. Depths are approximate real-world figures.
+
+enum Ocean {
+
+    static let maxDepth = 11_000   // metres — dive floor (Challenger Deep ≈ 10,935 m)
+
+    // MARK: - Zones
+
+    static let zones: [DepthZone] = [
+        DepthZone(
+            id: 0, name: "Sunlight Zone", sci: "Epipelagic",
+            top: 0, bottom: 200,
+            tagline: "The bright surface layer",
+            blurb: "Sunlight floods this thin top layer, so it is the only part of the ocean where plants and algae can grow. Almost every creature we know best — from turtles to great whites — lives here, and it holds the vast majority of ocean life.",
+            light: "Bright to fading", temp: "20 → 12 °C", pressureText: "1 → 21 atm",
+            facts: [
+                "Though it holds most ocean life, it is barely 200 m thick — a sliver of the whole ocean.",
+                "Photosynthesis by tiny drifting plankton here produces a large share of Earth's oxygen.",
+                "Warm, wind-mixed water keeps this layer the most active and colourful part of the sea."
+            ],
+            accent: Sea.aqua, bg: "bg_zone1",
+            colors: [Sea.surface, Sea.shallow]),
+
+        DepthZone(
+            id: 1, name: "Twilight Zone", sci: "Mesopelagic",
+            top: 200, bottom: 1000,
+            tagline: "The dim blue dusk",
+            blurb: "Only a faint blue glow reaches this layer, and it fades to black by the bottom. Too dark for plants, it becomes the realm of bioluminescence — living light — and of the largest animal migration on Earth.",
+            light: "Dim to none", temp: "12 → 4 °C", pressureText: "21 → 101 atm",
+            facts: [
+                "Every night countless animals rise from here to feed near the surface, then sink back by dawn — the daily vertical migration.",
+                "Many residents make their own light to lure prey, find mates or vanish by counter-illumination.",
+                "Eyes here are often huge, tuned to catch the last scraps of blue light."
+            ],
+            accent: Sea.teal, bg: "bg_zone2",
+            colors: [Sea.shallow, Sea.deep]),
+
+        DepthZone(
+            id: 2, name: "Midnight Zone", sci: "Bathypelagic",
+            top: 1000, bottom: 4000,
+            tagline: "Eternal darkness",
+            blurb: "No sunlight ever reaches here. The water is cold and still, and food is so scarce that hunters evolve enormous mouths and stretchy stomachs to swallow anything they find — it may be their only meal for weeks.",
+            light: "Total darkness", temp: "≈ 4 °C", pressureText: "101 → 401 atm",
+            facts: [
+                "The only light is made by living things — a lure, a spark, a glowing belly.",
+                "Bodies are soft and watery to withstand pressure hundreds of times that at the surface.",
+                "Meals arrive as 'marine snow' — a slow drift of dead matter falling from above."
+            ],
+            accent: Sea.violet, bg: "bg_zone3",
+            colors: [Sea.deep, Sea.abyss]),
+
+        DepthZone(
+            id: 3, name: "Abyssal Zone", sci: "Abyssopelagic",
+            top: 4000, bottom: 6000,
+            tagline: "The flat, frozen plains",
+            blurb: "This near-freezing layer covers the vast, flat abyssal plains that make up most of Earth's solid surface. Life is sparse and slow — but around hydrothermal vents, whole communities thrive with no sunlight at all.",
+            light: "None", temp: "≈ 2 °C", pressureText: "401 → 601 atm",
+            facts: [
+                "The abyssal plains are among the flattest, least-explored places on the planet.",
+                "At hydrothermal vents, bacteria feed on chemicals instead of sunlight, powering vent ecosystems.",
+                "Animals here often grow slowly and live long lives in the steady, frigid dark."
+            ],
+            accent: Sea.kelp, bg: "bg_zone4",
+            colors: [Sea.abyss, Sea.trench]),
+
+        DepthZone(
+            id: 4, name: "Hadal Zone", sci: "Hadalpelagic",
+            top: 6000, bottom: 11_000,
+            tagline: "The deep trenches",
+            blurb: "Named after Hades, this is the ocean's deepest realm — the great trenches that plunge past 6,000 m. Pressure is crushing, over a thousand times that at the surface, yet a surprising handful of specialised animals still make it home.",
+            light: "None", temp: "1 → 4 °C", pressureText: "601 → 1,100 atm",
+            facts: [
+                "The Mariana Trench's Challenger Deep, near 10,935 m, is the deepest known point in any ocean.",
+                "Pressure here would crush a submarine unbuilt for it — yet snailfish swim about unharmed.",
+                "Trenches trap falling food, so scavengers can gather in surprising numbers."
+            ],
+            accent: Sea.coral, bg: "bg_zone5",
+            colors: [Sea.trench, Color(red: 0.006, green: 0.024, blue: 0.063)]),
+    ]
+
+    static func zone(_ i: Int) -> DepthZone { zones[max(0, min(zones.count-1, i))] }
+
+    static func zoneIndex(forDepth depth: Int) -> Int {
+        for z in zones where depth < z.bottom { return z.id }
+        return zones.count - 1
+    }
+
+    // MARK: - Creatures (36)
+
+    static let creatures: [Creature] = [
+        // ---------------- Sunlight ----------------
+        Creature(id: "man_o_war", name: "Portuguese Man o' War", sci: "Physalia physalis",
+                 zone: 0, appear: 2, rangeTop: 0, rangeBottom: 10,
+                 size: "Float ~30 cm; tentacles to 30 m", diet: "Small fish, plankton",
+                 facts: [
+                    "It isn't one animal but a floating colony of tiny specialised creatures working as one.",
+                    "A gas-filled float sails it across the sea, while stinging tentacles trail far below.",
+                    "Its sting is painful to humans and can remain active even after it washes ashore."
+                 ], glows: false, accent: Sea.violet),
+        Creature(id: "moon_jelly", name: "Moon Jellyfish", sci: "Aurelia aurita",
+                 zone: 0, appear: 12, rangeTop: 0, rangeBottom: 200,
+                 size: "Bell 25–40 cm across", diet: "Plankton, tiny fish, eggs",
+                 facts: [
+                    "You can see straight through its bell to the four horseshoe-shaped rings inside.",
+                    "It drifts with the current rather than swimming, pulsing only to stay near the surface.",
+                    "Jellyfish have no brain, heart or bones — just a simple net of nerves."
+                 ], glows: true, accent: Sea.glow),
+        Creature(id: "herring", name: "Atlantic Herring", sci: "Clupea harengus",
+                 zone: 0, appear: 35, rangeTop: 0, rangeBottom: 200,
+                 size: "Up to 45 cm", diet: "Plankton, fish larvae",
+                 facts: [
+                    "They gather in schools of billions — among the largest animal groupings on Earth.",
+                    "Silvery mirror-like sides scatter light, helping the school confuse predators.",
+                    "Herring are a keystone food fish, feeding cod, seabirds, seals and whales alike."
+                 ], glows: false, accent: Sea.aqua),
+        Creature(id: "sea_turtle", name: "Green Sea Turtle", sci: "Chelonia mydas",
+                 zone: 0, appear: 55, rangeTop: 0, rangeBottom: 110,
+                 size: "Shell up to 1.2 m", diet: "Seagrass, algae",
+                 facts: [
+                    "Adults are mostly vegetarian, and their fat turns green — hence the name.",
+                    "They can rest underwater for hours, slowing their heart to save oxygen.",
+                    "Females return to the very beach where they hatched to lay their own eggs."
+                 ], glows: false, accent: Sea.kelp),
+        Creature(id: "sailfish", name: "Atlantic Sailfish", sci: "Istiophorus albicans",
+                 zone: 0, appear: 70, rangeTop: 0, rangeBottom: 350,
+                 size: "Up to 3 m", diet: "Sardines, squid, anchovies",
+                 facts: [
+                    "Often called the fastest fish in the sea, capable of short bursts around 100 km/h.",
+                    "It raises its huge sail-like fin to herd bait fish and to look bigger to rivals.",
+                    "Its colours flash and change in seconds, likely to signal excitement while hunting."
+                 ], glows: false, accent: Sea.aqua),
+        Creature(id: "great_white", name: "Great White Shark", sci: "Carcharodon carcharias",
+                 zone: 0, appear: 100, rangeTop: 0, rangeBottom: 1200,
+                 size: "Up to 6 m", diet: "Seals, fish, other sharks",
+                 facts: [
+                    "It senses the faint electric fields of hidden prey through pores in its snout.",
+                    "Warm muscles let it stay active in cold water, unlike most cold-blooded fish.",
+                    "Though feared, it hunts mainly seals and rarely takes an interest in people."
+                 ], glows: false, accent: Sea.aqua),
+        Creature(id: "manta", name: "Giant Manta Ray", sci: "Mobula birostris",
+                 zone: 0, appear: 125, rangeTop: 0, rangeBottom: 1000,
+                 size: "Wingspan up to 7 m", diet: "Plankton, tiny fish",
+                 facts: [
+                    "The largest ray in the world, yet it feeds only on some of the tiniest prey.",
+                    "It funnels plankton into its mouth with two paddle-like fins on its head.",
+                    "Mantas have the largest brain of any fish and appear to recognise themselves."
+                 ], glows: false, accent: Sea.teal),
+        Creature(id: "dolphin", name: "Common Dolphin", sci: "Delphinus delphis",
+                 zone: 0, appear: 155, rangeTop: 0, rangeBottom: 280,
+                 size: "1.7–2.4 m", diet: "Fish, squid",
+                 facts: [
+                    "It hunts using echolocation, reading the echoes of its own clicks to 'see' in murk.",
+                    "Pods can number in the thousands, leaping and riding the bow waves of ships.",
+                    "Each dolphin has a signature whistle — in effect, its own name."
+                 ], glows: false, accent: Sea.aqua),
+
+        // ---------------- Twilight ----------------
+        Creature(id: "sunfish", name: "Ocean Sunfish", sci: "Mola mola",
+                 zone: 1, appear: 260, rangeTop: 0, rangeBottom: 600,
+                 size: "Up to 3 m tall, 1,000 kg", diet: "Jellyfish, salps",
+                 facts: [
+                    "The heaviest bony fish alive, shaped like a giant swimming head.",
+                    "It basks on its side at the surface to re-warm after deep, cold feeding dives.",
+                    "A single female can carry hundreds of millions of eggs — more than any other vertebrate."
+                 ], glows: false, accent: Sea.aqua),
+        Creature(id: "lanternfish", name: "Lanternfish", sci: "Myctophidae",
+                 zone: 1, appear: 320, rangeTop: 200, rangeBottom: 1000,
+                 size: "2–15 cm", diet: "Plankton",
+                 facts: [
+                    "Rows of light organs dot its belly, glowing to hide its shape from below.",
+                    "Lanternfish may be the most numerous vertebrates on Earth, in the trillions.",
+                    "They rise hundreds of metres each night to feed, sinking back before dawn."
+                 ], glows: true, accent: Sea.glow),
+        Creature(id: "hatchetfish", name: "Marine Hatchetfish", sci: "Sternoptychidae",
+                 zone: 1, appear: 420, rangeTop: 200, rangeBottom: 1500,
+                 size: "2–12 cm", diet: "Plankton, small crustaceans",
+                 facts: [
+                    "Its thin, silvery body looks just like the blade of a hatchet.",
+                    "Belly lights match the faint glow above so predators below see nothing.",
+                    "Tube-shaped eyes point permanently upward, watching for prey against the light."
+                 ], glows: true, accent: Sea.glow),
+        Creature(id: "cookiecutter", name: "Cookiecutter Shark", sci: "Isistius brasiliensis",
+                 zone: 1, appear: 500, rangeTop: 85, rangeBottom: 3500,
+                 size: "Up to 56 cm", diet: "Flesh 'plugs' of larger animals",
+                 facts: [
+                    "It bites round plugs of flesh from whales, tuna and even submarines, then swims off.",
+                    "A glowing belly with one dark collar may lure big hunters within biting range.",
+                    "Despite its size it leaves neat, cookie-shaped scars on animals far larger."
+                 ], glows: true, accent: Sea.glow),
+        Creature(id: "snipe_eel", name: "Snipe Eel", sci: "Nemichthyidae",
+                 zone: 1, appear: 560, rangeTop: 300, rangeBottom: 4000,
+                 size: "Up to 1.3 m, very thin", diet: "Small shrimp",
+                 facts: [
+                    "Its long, curved jaws never fully close, like a pair of open scissors.",
+                    "Tiny hooks on those jaws snag the antennae of passing shrimp.",
+                    "So slender it weighs almost nothing despite its ribbon-like length."
+                 ], glows: false, accent: Sea.kelp),
+        Creature(id: "giant_squid", name: "Giant Squid", sci: "Architeuthis dux",
+                 zone: 1, appear: 650, rangeTop: 300, rangeBottom: 1000,
+                 size: "Up to 12–13 m long", diet: "Fish, other squid",
+                 facts: [
+                    "It has the largest eyes in the animal kingdom — the size of dinner plates.",
+                    "Long ago its washed-up bodies inspired legends of the sea monster 'kraken'.",
+                    "It was never filmed alive in the deep until 2012, so rare are the sightings."
+                 ], glows: false, accent: Sea.coral),
+        Creature(id: "vampire_squid", name: "Vampire Squid", sci: "Vampyroteuthis infernalis",
+                 zone: 1, appear: 760, rangeTop: 600, rangeBottom: 1200,
+                 size: "Up to 30 cm", diet: "Marine snow, detritus",
+                 facts: [
+                    "Its name means 'vampire squid from hell', but it is a gentle drifter, not a hunter.",
+                    "Threatened, it turns its cloak-like web inside out over itself like a spiny shield.",
+                    "It lives in low-oxygen water that most animals cannot tolerate at all."
+                 ], glows: true, accent: Sea.coral),
+        Creature(id: "blobfish", name: "Blobfish", sci: "Psychrolutes marcidus",
+                 zone: 1, appear: 900, rangeTop: 600, rangeBottom: 1200,
+                 size: "Up to 30 cm", diet: "Crabs, sea urchins, molluscs",
+                 facts: [
+                    "In its deep home it looks like an ordinary fish; the 'blob' shape appears only out of water.",
+                    "Its jelly-like flesh is slightly less dense than water, so it floats just above the seabed.",
+                    "It barely moves, waiting for edible morsels to drift right into its mouth."
+                 ], glows: false, accent: Sea.coral),
+
+        // ---------------- Midnight ----------------
+        Creature(id: "sperm_whale", name: "Sperm Whale", sci: "Physeter macrocephalus",
+                 zone: 2, appear: 1050, rangeTop: 0, rangeBottom: 2250,
+                 size: "Up to 16 m, 45,000 kg", diet: "Deep-sea squid",
+                 facts: [
+                    "The largest toothed predator alive, and owner of the biggest brain on Earth.",
+                    "It holds its breath for well over an hour to hunt squid in the lightless deep.",
+                    "Its powerful clicks are the loudest sound made by any animal."
+                 ], glows: false, accent: Sea.aqua),
+        Creature(id: "colossal_squid", name: "Colossal Squid", sci: "Mesonychoteuthis hamiltoni",
+                 zone: 2, appear: 1400, rangeTop: 1000, rangeBottom: 2200,
+                 size: "Up to 10 m, 500 kg", diet: "Fish, other squid",
+                 facts: [
+                    "Heavier and bulkier than the giant squid, it is the largest invertebrate known.",
+                    "Its arms bear swivelling hooks as well as suckers to grip struggling prey.",
+                    "It lives in the freezing waters around Antarctica."
+                 ], glows: false, accent: Sea.coral),
+        Creature(id: "gulper_eel", name: "Gulper Eel", sci: "Eurypharynx pelecanoides",
+                 zone: 2, appear: 1300, rangeTop: 500, rangeBottom: 3000,
+                 size: "Up to 1 m", diet: "Small fish, shrimp",
+                 facts: [
+                    "Its enormous, loose jaw can open like a pelican's pouch to engulf larger prey.",
+                    "A glowing pink tip on its whip-like tail may lure curious animals close.",
+                    "The mouth is far bigger than the rest of its slender, tapering body."
+                 ], glows: true, accent: Sea.violet),
+        Creature(id: "dragonfish", name: "Deep-sea Dragonfish", sci: "Stomiidae",
+                 zone: 2, appear: 1600, rangeTop: 500, rangeBottom: 2000,
+                 size: "Up to 40 cm", diet: "Fish, crustaceans",
+                 facts: [
+                    "A glowing barbel dangles from its chin as living bait for smaller fish.",
+                    "Some dragonfish shine red light — invisible to prey, letting them hunt unseen.",
+                    "Fang-like teeth and a stretchy stomach let it swallow prey larger than itself."
+                 ], glows: true, accent: Sea.coral),
+        Creature(id: "anglerfish", name: "Humpback Anglerfish", sci: "Melanocetus johnsonii",
+                 zone: 2, appear: 1800, rangeTop: 1000, rangeBottom: 4000,
+                 size: "Female up to 18 cm", diet: "Fish, crustaceans",
+                 facts: [
+                    "A glowing lure on a 'fishing rod' draws prey straight to its needle teeth.",
+                    "The light comes from glowing bacteria living inside the lure.",
+                    "Tiny males fuse to the much larger female for life, sharing her blood."
+                 ], glows: true, accent: Sea.glow),
+        Creature(id: "fangtooth", name: "Common Fangtooth", sci: "Anoplogaster cornuta",
+                 zone: 2, appear: 2000, rangeTop: 200, rangeBottom: 5000,
+                 size: "Up to 18 cm", diet: "Fish, squid, crustaceans",
+                 facts: [
+                    "It has the largest teeth, for its size, of any fish in the ocean.",
+                    "Its fangs are so long they slot into special pockets in its skull to let it close its mouth.",
+                    "Poor eyesight means it hunts partly by feeling changes in the water."
+                 ], glows: false, accent: Sea.violet),
+        Creature(id: "barreleye", name: "Barreleye Fish", sci: "Macropinna microstoma",
+                 zone: 2, appear: 2100, rangeTop: 600, rangeBottom: 2600,
+                 size: "Up to 15 cm", diet: "Small fish, jellies",
+                 facts: [
+                    "Its head is a clear dome, and its glowing green eyes look straight up through it.",
+                    "The tubular eyes can swivel forward to watch prey as it rises to feed.",
+                    "The green lenses may filter out sunlight to spot the faint glow of prey."
+                 ], glows: true, accent: Sea.kelp),
+        Creature(id: "giant_isopod", name: "Giant Isopod", sci: "Bathynomus giganteus",
+                 zone: 2, appear: 2200, rangeTop: 170, rangeBottom: 2140,
+                 size: "Up to 50 cm", diet: "Falling carcasses, scavenged food",
+                 facts: [
+                    "A distant, deep-sea relative of the little woodlice found under garden stones.",
+                    "It can survive years without a meal, feasting when a dead whale sinks by.",
+                    "It rolls into an armoured ball for protection, just like a pillbug."
+                 ], glows: false, accent: Sea.kelp),
+        Creature(id: "dumbo_octopus", name: "Dumbo Octopus", sci: "Grimpoteuthis",
+                 zone: 2, appear: 2600, rangeTop: 1000, rangeBottom: 7000,
+                 size: "Usually 20–30 cm", diet: "Worms, snails, crustaceans",
+                 facts: [
+                    "Ear-like fins that flap for swimming give it its Disney-elephant nickname.",
+                    "It lives deeper than any other known octopus, right down into the hadal zone.",
+                    "Rather than dart, it hovers gently just above the seafloor searching for food."
+                 ], glows: false, accent: Sea.coral),
+
+        // ---------------- Abyssal ----------------
+        Creature(id: "yeti_crab", name: "Yeti Crab", sci: "Kiwa hirsuta",
+                 zone: 3, appear: 2400, rangeTop: 2200, rangeBottom: 2600,
+                 size: "About 15 cm", diet: "Bacteria it farms on its arms",
+                 facts: [
+                    "Its hairy claws are coated with bacteria, which it grows and then eats like a garden.",
+                    "It lives crowded around hydrothermal vents where the water shimmers with heat.",
+                    "First discovered in 2005, it was so unusual it needed a brand-new family name."
+                 ], glows: false, accent: Sea.gold),
+        Creature(id: "tube_worm", name: "Giant Tube Worm", sci: "Riftia pachyptila",
+                 zone: 3, appear: 2500, rangeTop: 1500, rangeBottom: 3300,
+                 size: "Up to 2.4 m", diet: "Fed by chemical-eating bacteria",
+                 facts: [
+                    "It has no mouth or gut — bacteria inside its body make food from vent chemicals.",
+                    "Its red plume is packed with special blood that carries both oxygen and vent gases.",
+                    "Colonies bloom at vents in water that would be scalding were it not so deep."
+                 ], glows: false, accent: Sea.coral),
+        Creature(id: "atolla_jelly", name: "Atolla Jellyfish", sci: "Atolla wyvillei",
+                 zone: 3, appear: 3400, rangeTop: 1000, rangeBottom: 5000,
+                 size: "Bell up to 15 cm", diet: "Plankton, small prey",
+                 facts: [
+                    "Attacked, it flashes a spinning ring of blue light — a living burglar alarm.",
+                    "The flashes call in bigger predators to attack whatever is attacking it.",
+                    "One long trailing tentacle drags behind to snag passing food."
+                 ], glows: true, accent: Sea.coral),
+        Creature(id: "grenadier", name: "Abyssal Grenadier", sci: "Coryphaenoides armatus",
+                 zone: 3, appear: 4200, rangeTop: 2000, rangeBottom: 7000,
+                 size: "Up to 1 m", diet: "Carcasses, small animals",
+                 facts: [
+                    "Also called rattails for their long, tapering, whip-thin tails.",
+                    "They are among the first scavengers to arrive when food falls to the deep floor.",
+                    "A keen sense of smell leads them across the plains to a distant meal."
+                 ], glows: false, accent: Sea.kelp),
+        Creature(id: "tripod_fish", name: "Tripod Fish", sci: "Bathypterois grallator",
+                 zone: 3, appear: 4500, rangeTop: 800, rangeBottom: 4720,
+                 size: "About 30–37 cm", diet: "Drifting crustaceans",
+                 facts: [
+                    "It 'stands' on three long, stiff fin rays like a camera tripod on the seabed.",
+                    "Facing the current, it holds out its fins to catch food carried past.",
+                    "Nearly blind, it feels for prey with sensitive, outstretched front fins."
+                 ], glows: false, accent: Sea.teal),
+        Creature(id: "sea_pig", name: "Sea Pig", sci: "Scotoplanes globosa",
+                 zone: 3, appear: 4800, rangeTop: 1000, rangeBottom: 6000,
+                 size: "About 4–15 cm", diet: "Mud rich in fallen matter",
+                 facts: [
+                    "A plump, pink sea cucumber that walks the abyss on stubby water-filled legs.",
+                    "It sniffs out the freshest fallen food and gathers there in herds.",
+                    "Young king crabs sometimes ride beneath it, hiding from predators."
+                 ], glows: false, accent: Sea.coral),
+        Creature(id: "sea_spider", name: "Giant Sea Spider", sci: "Colossendeis",
+                 zone: 3, appear: 5000, rangeTop: 500, rangeBottom: 7000,
+                 size: "Leg span up to 70 cm", diet: "Soft corals, anemones",
+                 facts: [
+                    "Its body is so small that its guts and organs spill out into its long legs.",
+                    "It breathes through its surface rather than with lungs or gills.",
+                    "Deep, cold water lets it grow far larger than its shallow relatives — 'polar gigantism'."
+                 ], glows: false, accent: Sea.violet),
+
+        // ---------------- Hadal ----------------
+        Creature(id: "snailfish", name: "Mariana Snailfish", sci: "Pseudoliparis swirei",
+                 zone: 4, appear: 7000, rangeTop: 6000, rangeBottom: 8200,
+                 size: "About 20–29 cm", diet: "Tiny crustaceans (amphipods)",
+                 facts: [
+                    "It is the deepest-living fish ever filmed, thriving where others would be crushed.",
+                    "Its soft, scaleless, tadpole-like body has no swim bladder to implode.",
+                    "A special molecule keeps its cells working under the immense hadal pressure."
+                 ], glows: false, accent: Sea.coral),
+        Creature(id: "amphipod", name: "Hadal Amphipod", sci: "Hirondellea gigas",
+                 zone: 4, appear: 8000, rangeTop: 6000, rangeBottom: 11_000,
+                 size: "Up to 5 cm", diet: "Sunken wood, marine snow, carcasses",
+                 facts: [
+                    "This shrimp-like scavenger swarms the very bottom of the deepest trenches.",
+                    "It can digest sunken driftwood using enzymes few other animals possess.",
+                    "It builds a protective aluminium-based gel shell to survive the crushing depths."
+                 ], glows: false, accent: Sea.gold),
+        Creature(id: "hadal_cucumber", name: "Hadal Sea Cucumber", sci: "Elpidiidae",
+                 zone: 4, appear: 9000, rangeTop: 6000, rangeBottom: 10_000,
+                 size: "About 5–20 cm", diet: "Sediment on the trench floor",
+                 facts: [
+                    "Translucent and delicate, it swallows mud and digests the scraps of food within.",
+                    "Sea cucumbers can make up most of the living weight on the deepest floors.",
+                    "Some can swim short hops off the bottom to escape or drift to fresh feeding grounds."
+                 ], glows: false, accent: Sea.teal),
+        Creature(id: "xenophyophore", name: "Xenophyophore", sci: "Syringammina",
+                 zone: 4, appear: 10_000, rangeTop: 4000, rangeBottom: 10_600,
+                 size: "Up to 20 cm across", diet: "Detritus, bacteria",
+                 facts: [
+                    "It is a single giant cell — one of the largest single-celled organisms known.",
+                    "It builds an intricate crumpled shell by gluing together grains from the seabed.",
+                    "Its little structures shelter many tiny animals, like an apartment block of the deep."
+                 ], glows: false, accent: Sea.gold),
+    ]
+
+    static func creature(_ id: String) -> Creature? { creatures.first { $0.id == id } }
+    static func creatures(inZone z: Int) -> [Creature] { creatures.filter { $0.zone == z } }
+    static var total: Int { creatures.count }
+
+    /// Creatures sorted by the depth at which they appear during the dive.
+    static var byDepth: [Creature] { creatures.sorted { $0.appear < $1.appear } }
+
+    // MARK: - Landmarks (scale references along the dive)
+
+    static let landmarks: [Landmark] = [
+        Landmark(id: "surface",   depth: 0,      title: "Sea Surface",       note: "Where the ocean meets the sky."),
+        Landmark(id: "scuba",     depth: 40,     title: "Scuba Limit",       note: "Recreational divers rarely go past 40 m."),
+        Landmark(id: "freedive",  depth: 100,    title: "Free-dive Depth",   note: "Elite free-divers reach ~100 m on one breath."),
+        Landmark(id: "sunfade",   depth: 200,    title: "Sunlight Fades",    note: "Below here, too little light remains for plants."),
+        Landmark(id: "gabr",      depth: 332,    title: "Deepest Scuba Dive",note: "Ahmed Gabr's record dive reached 332 m in 2014."),
+        Landmark(id: "penguin",   depth: 535,    title: "Emperor Penguin",   note: "Emperor penguins can hunt as deep as 535 m."),
+        Landmark(id: "dark",      depth: 1000,   title: "Darkness Begins",   note: "No sunlight reaches beyond about 1,000 m."),
+        Landmark(id: "spermdive", depth: 2250,   title: "Sperm Whale Dive",  note: "Sperm whales plunge past 2,000 m for squid."),
+        Landmark(id: "titanic",   depth: 3800,   title: "Titanic Wreck",     note: "The RMS Titanic rests at about 3,800 m."),
+        Landmark(id: "abyss",     depth: 4000,   title: "Abyssal Plain",     note: "Most of the deep seafloor lies near 4,000 m."),
+        Landmark(id: "hadal",     depth: 6000,   title: "Hadal Zone",        note: "The great ocean trenches begin near 6,000 m."),
+        Landmark(id: "everest",   depth: 8848,   title: "Everest, Inverted", note: "Mount Everest (8,848 m) would sink below here."),
+        Landmark(id: "challenger",depth: 10_935, title: "Challenger Deep",   note: "The Mariana Trench floor — the deepest known point."),
+    ]
+
+    // MARK: - Awards
+
+    static let awards: [Award] = [
+        Award(id: "first", title: "First Descent",
+              detail: "Discover your first creature.",
+              accent: Sea.aqua,
+              requirement: { $0.discoveredCount >= 1 },
+              progress: { min(1, Double($0.discoveredCount)) }),
+        Award(id: "glow", title: "Living Light",
+              detail: "Discover 8 bioluminescent creatures.",
+              accent: Sea.glow,
+              requirement: { $0.bioDiscoveredCount >= 8 },
+              progress: { min(1, Double($0.bioDiscoveredCount)/8.0) }),
+        Award(id: "reach1000", title: "Into the Dark",
+              detail: "Dive to 1,000 m.",
+              accent: Sea.violet,
+              requirement: { $0.deepestReached >= 1000 },
+              progress: { min(1, Double($0.deepestReached)/1000.0) }),
+        Award(id: "reach4000", title: "Abyss Bound",
+              detail: "Dive to 4,000 m.",
+              accent: Sea.kelp,
+              requirement: { $0.deepestReached >= 4000 },
+              progress: { min(1, Double($0.deepestReached)/4000.0) }),
+        Award(id: "z0", title: "Sunlit Naturalist",
+              detail: "Discover every creature of the Sunlight Zone.",
+              accent: Sea.aqua,
+              requirement: { $0.zoneComplete(0) },
+              progress: { $0.zoneProgress(0) }),
+        Award(id: "z1", title: "Twilight Watcher",
+              detail: "Discover every creature of the Twilight Zone.",
+              accent: Sea.teal,
+              requirement: { $0.zoneComplete(1) },
+              progress: { $0.zoneProgress(1) }),
+        Award(id: "z2", title: "Midnight Explorer",
+              detail: "Discover every creature of the Midnight Zone.",
+              accent: Sea.violet,
+              requirement: { $0.zoneComplete(2) },
+              progress: { $0.zoneProgress(2) }),
+        Award(id: "z3", title: "Abyssal Surveyor",
+              detail: "Discover every creature of the Abyssal Zone.",
+              accent: Sea.kelp,
+              requirement: { $0.zoneComplete(3) },
+              progress: { $0.zoneProgress(3) }),
+        Award(id: "z4", title: "Hadal Pioneer",
+              detail: "Discover every creature of the Hadal Zone.",
+              accent: Sea.coral,
+              requirement: { $0.zoneComplete(4) },
+              progress: { $0.zoneProgress(4) }),
+        Award(id: "half", title: "Halfway Down",
+              detail: "Discover half of all creatures.",
+              accent: Sea.gold,
+              requirement: { $0.discoveredCount * 2 >= Ocean.total },
+              progress: { min(1, Double($0.discoveredCount) / (Double(Ocean.total)/2.0)) }),
+        Award(id: "challenger", title: "Challenger Deep",
+              detail: "Reach the floor of the Mariana Trench.",
+              accent: Sea.coral,
+              requirement: { $0.deepestReached >= Ocean.maxDepth },
+              progress: { min(1, Double($0.deepestReached)/Double(Ocean.maxDepth)) }),
+        Award(id: "all", title: "Master of the Deep",
+              detail: "Discover all \(Ocean.total) creatures.",
+              accent: Sea.gold,
+              requirement: { $0.discoveredCount >= Ocean.total },
+              progress: { min(1, Double($0.discoveredCount)/Double(Ocean.total)) }),
+    ]
+
+    // MARK: - Glossary
+
+    static let glossary: [(String, String)] = [
+        ("Bioluminescence", "Light made by a living creature through a chemical reaction in its body."),
+        ("Marine snow", "A steady drift of tiny dead particles falling from the sunlit surface to the deep."),
+        ("Photosynthesis", "How plants and algae turn sunlight into food; it needs light, so it stops in the deep."),
+        ("Hydrothermal vent", "A crack in the seabed venting hot, chemical-rich water that feeds deep-sea life."),
+        ("Vertical migration", "The nightly rise of deep animals toward the surface to feed, and their return by day."),
+        ("Pressure", "The weight of water pushing in from all sides; it grows by about one atmosphere every 10 m."),
+        ("Counter-illumination", "Glowing on the belly to match the light above, erasing an animal's silhouette."),
+        ("Abyssal plain", "The vast, flat expanse of deep seafloor, mostly around 3,000–6,000 m down."),
+        ("Trench", "A long, narrow, extremely deep gash in the seafloor, the deepest places in the ocean."),
+        ("Plankton", "Tiny drifting plants and animals that form the base of the ocean food web."),
+    ]
+
+    // MARK: - Fun facts (rotating 'surface fact')
+
+    static let dailyFacts: [String] = [
+        "The deepest point of the ocean is farther down than Mount Everest is tall.",
+        "More than 80% of the ocean has never been mapped or explored by humans.",
+        "The pressure at the bottom of the Mariana Trench is like balancing a car on your fingertip.",
+        "Most of the animals in the deep sea can make their own light.",
+        "The largest daily migration on Earth happens vertically, in the ocean, every night.",
+        "Sunlight effectively runs out about 1 km down, yet the ocean averages nearly 4 km deep.",
+        "A blue whale's heart is so large a small child could crawl through its arteries.",
+        "Some deep-sea creatures may live for centuries in the cold, slow dark.",
+        "The ocean holds about 97% of all the water on Earth.",
+        "Hydrothermal vent communities thrive with no sunlight at all — powered by chemicals.",
+    ]
+}
