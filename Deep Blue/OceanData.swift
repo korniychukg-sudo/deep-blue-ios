@@ -93,7 +93,7 @@ enum Ocean {
         // ---------------- Sunlight ----------------
         Creature(id: "man_o_war", name: "Portuguese Man o' War", sci: "Physalia physalis",
                  zone: 0, appear: 2, rangeTop: 0, rangeBottom: 10,
-                 size: "Float ~30 cm; tentacles to 30 m", diet: "Small fish, plankton",
+                 size: "Float ~30 cm; tentacles to 30 m", lengthMeters: 0.3, diet: "Small fish, plankton",
                  facts: [
                     "It isn't one animal but a floating colony of tiny specialised creatures working as one.",
                     "A gas-filled float sails it across the sea, while stinging tentacles trail far below.",
@@ -101,7 +101,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.violet),
         Creature(id: "moon_jelly", name: "Moon Jellyfish", sci: "Aurelia aurita",
                  zone: 0, appear: 12, rangeTop: 0, rangeBottom: 200,
-                 size: "Bell 25–40 cm across", diet: "Plankton, tiny fish, eggs",
+                 size: "Bell 25–40 cm across", lengthMeters: 0.4, diet: "Plankton, tiny fish, eggs",
                  facts: [
                     "You can see straight through its bell to the four horseshoe-shaped rings inside.",
                     "It drifts with the current rather than swimming, pulsing only to stay near the surface.",
@@ -109,7 +109,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.glow),
         Creature(id: "herring", name: "Atlantic Herring", sci: "Clupea harengus",
                  zone: 0, appear: 35, rangeTop: 0, rangeBottom: 200,
-                 size: "Up to 45 cm", diet: "Plankton, fish larvae",
+                 size: "Up to 45 cm", lengthMeters: 0.35, diet: "Plankton, fish larvae",
                  facts: [
                     "They gather in schools of billions — among the largest animal groupings on Earth.",
                     "Silvery mirror-like sides scatter light, helping the school confuse predators.",
@@ -117,7 +117,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.aqua),
         Creature(id: "sea_turtle", name: "Green Sea Turtle", sci: "Chelonia mydas",
                  zone: 0, appear: 55, rangeTop: 0, rangeBottom: 110,
-                 size: "Shell up to 1.2 m", diet: "Seagrass, algae",
+                 size: "Shell up to 1.2 m", lengthMeters: 1.2, diet: "Seagrass, algae",
                  facts: [
                     "Adults are mostly vegetarian, and their fat turns green — hence the name.",
                     "They can rest underwater for hours, slowing their heart to save oxygen.",
@@ -125,7 +125,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.kelp),
         Creature(id: "sailfish", name: "Atlantic Sailfish", sci: "Istiophorus albicans",
                  zone: 0, appear: 70, rangeTop: 0, rangeBottom: 350,
-                 size: "Up to 3 m", diet: "Sardines, squid, anchovies",
+                 size: "Up to 3 m", lengthMeters: 3.0, diet: "Sardines, squid, anchovies",
                  facts: [
                     "Often called the fastest fish in the sea, capable of short bursts around 100 km/h.",
                     "It raises its huge sail-like fin to herd bait fish and to look bigger to rivals.",
@@ -133,7 +133,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.aqua),
         Creature(id: "great_white", name: "Great White Shark", sci: "Carcharodon carcharias",
                  zone: 0, appear: 100, rangeTop: 0, rangeBottom: 1200,
-                 size: "Up to 6 m", diet: "Seals, fish, other sharks",
+                 size: "Up to 6 m", lengthMeters: 4.6, diet: "Seals, fish, other sharks",
                  facts: [
                     "It senses the faint electric fields of hidden prey through pores in its snout.",
                     "Warm muscles let it stay active in cold water, unlike most cold-blooded fish.",
@@ -141,7 +141,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.aqua),
         Creature(id: "manta", name: "Giant Manta Ray", sci: "Mobula birostris",
                  zone: 0, appear: 125, rangeTop: 0, rangeBottom: 1000,
-                 size: "Wingspan up to 7 m", diet: "Plankton, tiny fish",
+                 size: "Wingspan up to 7 m", lengthMeters: 5.5, diet: "Plankton, tiny fish",
                  facts: [
                     "The largest ray in the world, yet it feeds only on some of the tiniest prey.",
                     "It funnels plankton into its mouth with two paddle-like fins on its head.",
@@ -149,7 +149,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.teal),
         Creature(id: "dolphin", name: "Common Dolphin", sci: "Delphinus delphis",
                  zone: 0, appear: 155, rangeTop: 0, rangeBottom: 280,
-                 size: "1.7–2.4 m", diet: "Fish, squid",
+                 size: "1.7–2.4 m", lengthMeters: 2.2, diet: "Fish, squid",
                  facts: [
                     "It hunts using echolocation, reading the echoes of its own clicks to 'see' in murk.",
                     "Pods can number in the thousands, leaping and riding the bow waves of ships.",
@@ -159,7 +159,7 @@ enum Ocean {
         // ---------------- Twilight ----------------
         Creature(id: "sunfish", name: "Ocean Sunfish", sci: "Mola mola",
                  zone: 1, appear: 260, rangeTop: 0, rangeBottom: 600,
-                 size: "Up to 3 m tall, 1,000 kg", diet: "Jellyfish, salps",
+                 size: "Up to 3 m tall, 1,000 kg", lengthMeters: 2.0, diet: "Jellyfish, salps",
                  facts: [
                     "The heaviest bony fish alive, shaped like a giant swimming head.",
                     "It basks on its side at the surface to re-warm after deep, cold feeding dives.",
@@ -167,7 +167,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.aqua),
         Creature(id: "lanternfish", name: "Lanternfish", sci: "Myctophidae",
                  zone: 1, appear: 320, rangeTop: 200, rangeBottom: 1000,
-                 size: "2–15 cm", diet: "Plankton",
+                 size: "2–15 cm", lengthMeters: 0.1, diet: "Plankton",
                  facts: [
                     "Rows of light organs dot its belly, glowing to hide its shape from below.",
                     "Lanternfish may be the most numerous vertebrates on Earth, in the trillions.",
@@ -175,7 +175,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.glow),
         Creature(id: "hatchetfish", name: "Marine Hatchetfish", sci: "Sternoptychidae",
                  zone: 1, appear: 420, rangeTop: 200, rangeBottom: 1500,
-                 size: "2–12 cm", diet: "Plankton, small crustaceans",
+                 size: "2–12 cm", lengthMeters: 0.07, diet: "Plankton, small crustaceans",
                  facts: [
                     "Its thin, silvery body looks just like the blade of a hatchet.",
                     "Belly lights match the faint glow above so predators below see nothing.",
@@ -183,7 +183,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.glow),
         Creature(id: "cookiecutter", name: "Cookiecutter Shark", sci: "Isistius brasiliensis",
                  zone: 1, appear: 500, rangeTop: 85, rangeBottom: 3500,
-                 size: "Up to 56 cm", diet: "Flesh 'plugs' of larger animals",
+                 size: "Up to 56 cm", lengthMeters: 0.5, diet: "Flesh 'plugs' of larger animals",
                  facts: [
                     "It bites round plugs of flesh from whales, tuna and even submarines, then swims off.",
                     "A glowing belly with one dark collar may lure big hunters within biting range.",
@@ -191,7 +191,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.glow),
         Creature(id: "snipe_eel", name: "Snipe Eel", sci: "Nemichthyidae",
                  zone: 1, appear: 560, rangeTop: 300, rangeBottom: 4000,
-                 size: "Up to 1.3 m, very thin", diet: "Small shrimp",
+                 size: "Up to 1.3 m, very thin", lengthMeters: 1.0, diet: "Small shrimp",
                  facts: [
                     "Its long, curved jaws never fully close, like a pair of open scissors.",
                     "Tiny hooks on those jaws snag the antennae of passing shrimp.",
@@ -199,7 +199,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.kelp),
         Creature(id: "giant_squid", name: "Giant Squid", sci: "Architeuthis dux",
                  zone: 1, appear: 650, rangeTop: 300, rangeBottom: 1000,
-                 size: "Up to 12–13 m long", diet: "Fish, other squid",
+                 size: "Up to 12–13 m long", lengthMeters: 12.0, diet: "Fish, other squid",
                  facts: [
                     "It has the largest eyes in the animal kingdom — the size of dinner plates.",
                     "Long ago its washed-up bodies inspired legends of the sea monster 'kraken'.",
@@ -207,7 +207,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.coral),
         Creature(id: "vampire_squid", name: "Vampire Squid", sci: "Vampyroteuthis infernalis",
                  zone: 1, appear: 760, rangeTop: 600, rangeBottom: 1200,
-                 size: "Up to 30 cm", diet: "Marine snow, detritus",
+                 size: "Up to 30 cm", lengthMeters: 0.3, diet: "Marine snow, detritus",
                  facts: [
                     "Its name means 'vampire squid from hell', but it is a gentle drifter, not a hunter.",
                     "Threatened, it turns its cloak-like web inside out over itself like a spiny shield.",
@@ -215,7 +215,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.coral),
         Creature(id: "blobfish", name: "Blobfish", sci: "Psychrolutes marcidus",
                  zone: 1, appear: 900, rangeTop: 600, rangeBottom: 1200,
-                 size: "Up to 30 cm", diet: "Crabs, sea urchins, molluscs",
+                 size: "Up to 30 cm", lengthMeters: 0.3, diet: "Crabs, sea urchins, molluscs",
                  facts: [
                     "In its deep home it looks like an ordinary fish; the 'blob' shape appears only out of water.",
                     "Its jelly-like flesh is slightly less dense than water, so it floats just above the seabed.",
@@ -225,7 +225,7 @@ enum Ocean {
         // ---------------- Midnight ----------------
         Creature(id: "sperm_whale", name: "Sperm Whale", sci: "Physeter macrocephalus",
                  zone: 2, appear: 1050, rangeTop: 0, rangeBottom: 2250,
-                 size: "Up to 16 m, 45,000 kg", diet: "Deep-sea squid",
+                 size: "Up to 16 m, 45,000 kg", lengthMeters: 16.0, diet: "Deep-sea squid",
                  facts: [
                     "The largest toothed predator alive, and owner of the biggest brain on Earth.",
                     "It holds its breath for well over an hour to hunt squid in the lightless deep.",
@@ -233,7 +233,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.aqua),
         Creature(id: "colossal_squid", name: "Colossal Squid", sci: "Mesonychoteuthis hamiltoni",
                  zone: 2, appear: 1400, rangeTop: 1000, rangeBottom: 2200,
-                 size: "Up to 10 m, 500 kg", diet: "Fish, other squid",
+                 size: "Up to 10 m, 500 kg", lengthMeters: 10.0, diet: "Fish, other squid",
                  facts: [
                     "Heavier and bulkier than the giant squid, it is the largest invertebrate known.",
                     "Its arms bear swivelling hooks as well as suckers to grip struggling prey.",
@@ -241,7 +241,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.coral),
         Creature(id: "gulper_eel", name: "Gulper Eel", sci: "Eurypharynx pelecanoides",
                  zone: 2, appear: 1300, rangeTop: 500, rangeBottom: 3000,
-                 size: "Up to 1 m", diet: "Small fish, shrimp",
+                 size: "Up to 1 m", lengthMeters: 1.0, diet: "Small fish, shrimp",
                  facts: [
                     "Its enormous, loose jaw can open like a pelican's pouch to engulf larger prey.",
                     "A glowing pink tip on its whip-like tail may lure curious animals close.",
@@ -249,7 +249,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.violet),
         Creature(id: "dragonfish", name: "Deep-sea Dragonfish", sci: "Stomiidae",
                  zone: 2, appear: 1600, rangeTop: 500, rangeBottom: 2000,
-                 size: "Up to 40 cm", diet: "Fish, crustaceans",
+                 size: "Up to 40 cm", lengthMeters: 0.4, diet: "Fish, crustaceans",
                  facts: [
                     "A glowing barbel dangles from its chin as living bait for smaller fish.",
                     "Some dragonfish shine red light — invisible to prey, letting them hunt unseen.",
@@ -257,7 +257,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.coral),
         Creature(id: "anglerfish", name: "Humpback Anglerfish", sci: "Melanocetus johnsonii",
                  zone: 2, appear: 1800, rangeTop: 1000, rangeBottom: 4000,
-                 size: "Female up to 18 cm", diet: "Fish, crustaceans",
+                 size: "Female up to 18 cm", lengthMeters: 0.18, diet: "Fish, crustaceans",
                  facts: [
                     "A glowing lure on a 'fishing rod' draws prey straight to its needle teeth.",
                     "The light comes from glowing bacteria living inside the lure.",
@@ -265,7 +265,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.glow),
         Creature(id: "fangtooth", name: "Common Fangtooth", sci: "Anoplogaster cornuta",
                  zone: 2, appear: 2000, rangeTop: 200, rangeBottom: 5000,
-                 size: "Up to 18 cm", diet: "Fish, squid, crustaceans",
+                 size: "Up to 18 cm", lengthMeters: 0.18, diet: "Fish, squid, crustaceans",
                  facts: [
                     "It has the largest teeth, for its size, of any fish in the ocean.",
                     "Its fangs are so long they slot into special pockets in its skull to let it close its mouth.",
@@ -273,7 +273,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.violet),
         Creature(id: "barreleye", name: "Barreleye Fish", sci: "Macropinna microstoma",
                  zone: 2, appear: 2100, rangeTop: 600, rangeBottom: 2600,
-                 size: "Up to 15 cm", diet: "Small fish, jellies",
+                 size: "Up to 15 cm", lengthMeters: 0.15, diet: "Small fish, jellies",
                  facts: [
                     "Its head is a clear dome, and its glowing green eyes look straight up through it.",
                     "The tubular eyes can swivel forward to watch prey as it rises to feed.",
@@ -281,7 +281,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.kelp),
         Creature(id: "giant_isopod", name: "Giant Isopod", sci: "Bathynomus giganteus",
                  zone: 2, appear: 2200, rangeTop: 170, rangeBottom: 2140,
-                 size: "Up to 50 cm", diet: "Falling carcasses, scavenged food",
+                 size: "Up to 50 cm", lengthMeters: 0.4, diet: "Falling carcasses, scavenged food",
                  facts: [
                     "A distant, deep-sea relative of the little woodlice found under garden stones.",
                     "It can survive years without a meal, feasting when a dead whale sinks by.",
@@ -289,7 +289,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.kelp),
         Creature(id: "dumbo_octopus", name: "Dumbo Octopus", sci: "Grimpoteuthis",
                  zone: 2, appear: 2600, rangeTop: 1000, rangeBottom: 7000,
-                 size: "Usually 20–30 cm", diet: "Worms, snails, crustaceans",
+                 size: "Usually 20–30 cm", lengthMeters: 0.25, diet: "Worms, snails, crustaceans",
                  facts: [
                     "Ear-like fins that flap for swimming give it its Disney-elephant nickname.",
                     "It lives deeper than any other known octopus, right down into the hadal zone.",
@@ -299,7 +299,7 @@ enum Ocean {
         // ---------------- Abyssal ----------------
         Creature(id: "yeti_crab", name: "Yeti Crab", sci: "Kiwa hirsuta",
                  zone: 3, appear: 2400, rangeTop: 2200, rangeBottom: 2600,
-                 size: "About 15 cm", diet: "Bacteria it farms on its arms",
+                 size: "About 15 cm", lengthMeters: 0.15, diet: "Bacteria it farms on its arms",
                  facts: [
                     "Its hairy claws are coated with bacteria, which it grows and then eats like a garden.",
                     "It lives crowded around hydrothermal vents where the water shimmers with heat.",
@@ -307,7 +307,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.gold),
         Creature(id: "tube_worm", name: "Giant Tube Worm", sci: "Riftia pachyptila",
                  zone: 3, appear: 2500, rangeTop: 1500, rangeBottom: 3300,
-                 size: "Up to 2.4 m", diet: "Fed by chemical-eating bacteria",
+                 size: "Up to 2.4 m", lengthMeters: 2.4, diet: "Fed by chemical-eating bacteria",
                  facts: [
                     "It has no mouth or gut — bacteria inside its body make food from vent chemicals.",
                     "Its red plume is packed with special blood that carries both oxygen and vent gases.",
@@ -315,7 +315,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.coral),
         Creature(id: "atolla_jelly", name: "Atolla Jellyfish", sci: "Atolla wyvillei",
                  zone: 3, appear: 3400, rangeTop: 1000, rangeBottom: 5000,
-                 size: "Bell up to 15 cm", diet: "Plankton, small prey",
+                 size: "Bell up to 15 cm", lengthMeters: 0.15, diet: "Plankton, small prey",
                  facts: [
                     "Attacked, it flashes a spinning ring of blue light — a living burglar alarm.",
                     "The flashes call in bigger predators to attack whatever is attacking it.",
@@ -323,7 +323,7 @@ enum Ocean {
                  ], glows: true, accent: Sea.coral),
         Creature(id: "grenadier", name: "Abyssal Grenadier", sci: "Coryphaenoides armatus",
                  zone: 3, appear: 4200, rangeTop: 2000, rangeBottom: 7000,
-                 size: "Up to 1 m", diet: "Carcasses, small animals",
+                 size: "Up to 1 m", lengthMeters: 1.0, diet: "Carcasses, small animals",
                  facts: [
                     "Also called rattails for their long, tapering, whip-thin tails.",
                     "They are among the first scavengers to arrive when food falls to the deep floor.",
@@ -331,7 +331,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.kelp),
         Creature(id: "tripod_fish", name: "Tripod Fish", sci: "Bathypterois grallator",
                  zone: 3, appear: 4500, rangeTop: 800, rangeBottom: 4720,
-                 size: "About 30–37 cm", diet: "Drifting crustaceans",
+                 size: "About 30–37 cm", lengthMeters: 0.35, diet: "Drifting crustaceans",
                  facts: [
                     "It 'stands' on three long, stiff fin rays like a camera tripod on the seabed.",
                     "Facing the current, it holds out its fins to catch food carried past.",
@@ -339,7 +339,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.teal),
         Creature(id: "sea_pig", name: "Sea Pig", sci: "Scotoplanes globosa",
                  zone: 3, appear: 4800, rangeTop: 1000, rangeBottom: 6000,
-                 size: "About 4–15 cm", diet: "Mud rich in fallen matter",
+                 size: "About 4–15 cm", lengthMeters: 0.15, diet: "Mud rich in fallen matter",
                  facts: [
                     "A plump, pink sea cucumber that walks the abyss on stubby water-filled legs.",
                     "It sniffs out the freshest fallen food and gathers there in herds.",
@@ -347,7 +347,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.coral),
         Creature(id: "sea_spider", name: "Giant Sea Spider", sci: "Colossendeis",
                  zone: 3, appear: 5000, rangeTop: 500, rangeBottom: 7000,
-                 size: "Leg span up to 70 cm", diet: "Soft corals, anemones",
+                 size: "Leg span up to 70 cm", lengthMeters: 0.7, diet: "Soft corals, anemones",
                  facts: [
                     "Its body is so small that its guts and organs spill out into its long legs.",
                     "It breathes through its surface rather than with lungs or gills.",
@@ -357,7 +357,7 @@ enum Ocean {
         // ---------------- Hadal ----------------
         Creature(id: "snailfish", name: "Mariana Snailfish", sci: "Pseudoliparis swirei",
                  zone: 4, appear: 7000, rangeTop: 6000, rangeBottom: 8200,
-                 size: "About 20–29 cm", diet: "Tiny crustaceans (amphipods)",
+                 size: "About 20–29 cm", lengthMeters: 0.25, diet: "Tiny crustaceans (amphipods)",
                  facts: [
                     "It is the deepest-living fish ever filmed, thriving where others would be crushed.",
                     "Its soft, scaleless, tadpole-like body has no swim bladder to implode.",
@@ -365,7 +365,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.coral),
         Creature(id: "amphipod", name: "Hadal Amphipod", sci: "Hirondellea gigas",
                  zone: 4, appear: 8000, rangeTop: 6000, rangeBottom: 11_000,
-                 size: "Up to 5 cm", diet: "Sunken wood, marine snow, carcasses",
+                 size: "Up to 5 cm", lengthMeters: 0.05, diet: "Sunken wood, marine snow, carcasses",
                  facts: [
                     "This shrimp-like scavenger swarms the very bottom of the deepest trenches.",
                     "It can digest sunken driftwood using enzymes few other animals possess.",
@@ -373,7 +373,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.gold),
         Creature(id: "hadal_cucumber", name: "Hadal Sea Cucumber", sci: "Elpidiidae",
                  zone: 4, appear: 9000, rangeTop: 6000, rangeBottom: 10_000,
-                 size: "About 5–20 cm", diet: "Sediment on the trench floor",
+                 size: "About 5–20 cm", lengthMeters: 0.15, diet: "Sediment on the trench floor",
                  facts: [
                     "Translucent and delicate, it swallows mud and digests the scraps of food within.",
                     "Sea cucumbers can make up most of the living weight on the deepest floors.",
@@ -381,7 +381,7 @@ enum Ocean {
                  ], glows: false, accent: Sea.teal),
         Creature(id: "xenophyophore", name: "Xenophyophore", sci: "Syringammina",
                  zone: 4, appear: 10_000, rangeTop: 4000, rangeBottom: 10_600,
-                 size: "Up to 20 cm across", diet: "Detritus, bacteria",
+                 size: "Up to 20 cm across", lengthMeters: 0.2, diet: "Detritus, bacteria",
                  facts: [
                     "It is a single giant cell — one of the largest single-celled organisms known.",
                     "It builds an intricate crumpled shell by gluing together grains from the seabed.",
