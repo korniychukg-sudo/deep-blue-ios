@@ -18,3 +18,7 @@ xcuserdata/
 .DS_Store
 .AppleDouble
 .LSOverride
+
+# macOS AppleDouble sidecars (external volume)
+._*
+.DS_Store
