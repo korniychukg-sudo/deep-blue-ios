@@ -30,6 +30,7 @@
 		DB0000000000000000000136 /* Adaptive.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000036 /* Adaptive.swift */; };
 		DB0000000000000000000134 /* DescentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000034 /* DescentView.swift */; };
 		DB0000000000000000000135 /* VesselPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000035 /* VesselPickerView.swift */; };
+		DB0000000000000000000137 /* SonarLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000037 /* SonarLayer.swift */; };
 		DB0000000000000000000120 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000020 /* Assets.xcassets */; };
 		DB0000000000000000000121 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000021 /* Art */; };
 		DB0000000000000000000122 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000024 /* PrivacyInfo.xcprivacy */; };
@@ -59,6 +60,7 @@
 		DB0000000000000000000036 /* Adaptive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Adaptive.swift; sourceTree = "<group>"; };
 		DB0000000000000000000034 /* DescentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DescentView.swift; sourceTree = "<group>"; };
 		DB0000000000000000000035 /* VesselPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VesselPickerView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000037 /* SonarLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonarLayer.swift; sourceTree = "<group>"; };
 		DB0000000000000000000020 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DB0000000000000000000021 /* Art */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Art; sourceTree = "<group>"; };
 		DB0000000000000000000022 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -111,6 +113,7 @@
 				DB0000000000000000000036 /* Adaptive.swift */,
 				DB0000000000000000000034 /* DescentView.swift */,
 				DB0000000000000000000035 /* VesselPickerView.swift */,
+				DB0000000000000000000037 /* SonarLayer.swift */,
 				DB0000000000000000000020 /* Assets.xcassets */,
 				DB0000000000000000000021 /* Art */,
 				DB0000000000000000000022 /* Info.plist */,
@@ -221,6 +224,7 @@
 				DB0000000000000000000136 /* Adaptive.swift in Sources */,
 				DB0000000000000000000134 /* DescentView.swift in Sources */,
 				DB0000000000000000000135 /* VesselPickerView.swift in Sources */,
+				DB0000000000000000000137 /* SonarLayer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

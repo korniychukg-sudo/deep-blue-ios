@@ -28,6 +28,10 @@ struct DiveView: View {
     @State private var offset: CGFloat = 0
     @State private var lastRecorded: Int = 0
     @State private var selected: Creature? = nil
+    @State private var showDescent = false
+    @State private var sonarActive = false
+    @State private var sonarDepth: Double = -99_999
+    @State private var burst = false
 
     var body: some View {
         GeometryReader { geo in
@@ -79,13 +83,56 @@ struct DiveView: View {
                     }
                 }
 
-                DiveHUD(depth: curDepth)
-                    .padding(.horizontal, 14).padding(.top, 6)
+                VStack(spacing: 10) {
+                    DiveHUD(depth: curDepth)
+                    if curDepth < 60 {          // the hub only shows near the surface
+                        ExpeditionCard()
+                        Button {
+                            Haptics.light()
+                            showDescent = true
+                        } label: {
+                            HStack(spacing: 12) {
+                                ArtImage(name: store.vessel.art, contentMode: .fit, fallback: .clear)
+                                    .frame(width: 54, height: 40)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text("Begin Descent")
+                                        .font(.deepBody(16, .bold)).foregroundColor(Sea.trench)
+                                    Text("\(store.vessel.name) · to \(store.vessel.limitLabel)")
+                                        .font(.deepBody(11.5, .semibold)).foregroundColor(Sea.trench.opacity(0.75))
+                                }
+                                Spacer()
+                                ChevronGlyph(pointing: .trailing, size: 16, color: Sea.trench.opacity(0.7))
+                            }
+                            .padding(.horizontal, 16).padding(.vertical, 12)
+                            .background(Capsule().fill(Sea.aqua)
+                                .shadow(color: Sea.aqua.opacity(0.45), radius: 12, x: 0, y: 5))
+                        }
+                        .buttonStyle(PressStyle())
+                    }
+                }
+                .padding(.horizontal, 14).padding(.top, 6)
+                .adaptiveColumn()
             }
             .onDisappear { store.recordDepth(Int(curDepth)) }
             .sheet(item: $selected) { c in
                 CreatureDetailView(creature: c).environmentObject(store)
             }
+            .overlay(alignment: .bottomLeading) {
+                SonarPingButton(active: $sonarActive) { sonarDepth = curDepth }
+                    .padding(.leading, 18).padding(.bottom, 96)
+            }
+            .overlay {
+                SonarRings(active: $sonarActive)
+                    .frame(width: 320, height: 320)
+            }
+            .overlay {
+                DiscoveryBurst(color: Sea.glow, trigger: $burst)
+                    .frame(width: 240, height: 240)
+            }
+            .fullScreenCover(isPresented: $showDescent) {
+                DescentView().environmentObject(store)
+            }
+            .onAppear { store.refreshExpedition() }
         }
     }
 
@@ -152,11 +199,18 @@ struct DiveView: View {
         let laneB = width * 0.755
         return ForEach(Ocean.byDepth.filter { Double($0.appear) >= lo && Double($0.appear) <= hi }) { c in
             let idx = Ocean.byDepth.firstIndex(where: { $0.id == c.id }) ?? 0
-            CreatureMarker(creature: c,
-                           discovered: store.isDiscovered(c.id),
-                           bubbles: store.bubblesOn) { tap(c) }
-                .frame(width: width * 0.30)
-                .position(x: idx.isMultiple(of: 2) ? laneA : laneB, y: depthY(c.appear))
+            let pinged = sonarActive
+                && !store.isDiscovered(c.id)
+                && abs(Double(c.appear) - sonarDepth) < 1_500
+            ZStack {
+                if pinged { SonarHighlight(color: Sea.aqua) }
+                CreatureMarker(creature: c,
+                               discovered: store.isDiscovered(c.id),
+                               bubbles: store.bubblesOn) { tap(c) }
+            }
+            .swimming(seed: c.id.hashValue, enabled: store.bubblesOn)
+            .frame(width: width * 0.30)
+            .position(x: idx.isMultiple(of: 2) ? laneA : laneB, y: depthY(c.appear))
         }
     }
 
@@ -176,7 +230,9 @@ struct DiveView: View {
     }
 
     private func tap(_ c: Creature) {
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { _ = store.discover(c.id) }
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+            if store.discover(c.id) { burst = true }
+        }
         selected = c
     }
 }
