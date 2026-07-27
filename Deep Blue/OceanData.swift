@@ -87,7 +87,7 @@ enum Ocean {
         return zones.count - 1
     }
 
-    // MARK: - Creatures (36)
+    // MARK: - Creatures (50)
 
     static let creatures: [Creature] = [
         // ---------------- Sunlight ----------------
@@ -107,6 +107,14 @@ enum Ocean {
                     "It drifts with the current rather than swimming, pulsing only to stay near the surface.",
                     "Jellyfish have no brain, heart or bones — just a simple net of nerves."
                  ], glows: true, accent: Sea.glow),
+        Creature(id: "giant_clam", name: "Giant Clam", sci: "Tridacna gigas",
+                 zone: 0, appear: 18, rangeTop: 0, rangeBottom: 20,
+                 size: "Up to 1.2 m", lengthMeters: 1.2, diet: "Algae it farms in its own flesh",
+                 facts: [
+                    "It can live more than a century anchored to one spot on the reef.",
+                    "Colourful algae live inside its mantle and feed it with sunlight.",
+                    "The largest shells weigh as much as two adult people."
+                 ], glows: false, accent: Sea.teal),
         Creature(id: "herring", name: "Atlantic Herring", sci: "Clupea harengus",
                  zone: 0, appear: 35, rangeTop: 0, rangeBottom: 200,
                  size: "Up to 45 cm", lengthMeters: 0.35, diet: "Plankton, fish larvae",
@@ -115,6 +123,14 @@ enum Ocean {
                     "Silvery mirror-like sides scatter light, helping the school confuse predators.",
                     "Herring are a keystone food fish, feeding cod, seabirds, seals and whales alike."
                  ], glows: false, accent: Sea.aqua),
+        Creature(id: "sea_angel", name: "Sea Angel", sci: "Clione limacina",
+                 zone: 0, appear: 45, rangeTop: 0, rangeBottom: 500,
+                 size: "Up to 5 cm", lengthMeters: 0.05, diet: "Sea butterflies (small snails)",
+                 facts: [
+                    "A snail that gave up its shell and swims with two tiny wings.",
+                    "It looks delicate but hunts its cousins with hidden grasping tentacles.",
+                    "Vast numbers of them drift through cold polar seas."
+                 ], glows: false, accent: Sea.coral),
         Creature(id: "sea_turtle", name: "Green Sea Turtle", sci: "Chelonia mydas",
                  zone: 0, appear: 55, rangeTop: 0, rangeBottom: 110,
                  size: "Shell up to 1.2 m", lengthMeters: 1.2, diet: "Seagrass, algae",
@@ -130,6 +146,14 @@ enum Ocean {
                     "Often called the fastest fish in the sea, capable of short bursts around 100 km/h.",
                     "It raises its huge sail-like fin to herd bait fish and to look bigger to rivals.",
                     "Its colours flash and change in seconds, likely to signal excitement while hunting."
+                 ], glows: false, accent: Sea.aqua),
+        Creature(id: "hammerhead", name: "Great Hammerhead", sci: "Sphyrna mokarran",
+                 zone: 0, appear: 85, rangeTop: 0, rangeBottom: 300,
+                 size: "Up to 6 m", lengthMeters: 4.5, diet: "Rays, fish, squid",
+                 facts: [
+                    "Its wide head spreads its electric sensors, sweeping the seabed like a detector.",
+                    "Eyes at each end of the 'hammer' give it superb all-round vision.",
+                    "It pins stingrays to the bottom with the flat of its head."
                  ], glows: false, accent: Sea.aqua),
         Creature(id: "great_white", name: "Great White Shark", sci: "Carcharodon carcharias",
                  zone: 0, appear: 100, rangeTop: 0, rangeBottom: 1200,
@@ -147,6 +171,14 @@ enum Ocean {
                     "It funnels plankton into its mouth with two paddle-like fins on its head.",
                     "Mantas have the largest brain of any fish and appear to recognise themselves."
                  ], glows: false, accent: Sea.teal),
+        Creature(id: "whale_shark", name: "Whale Shark", sci: "Rhincodon typus",
+                 zone: 0, appear: 130, rangeTop: 0, rangeBottom: 1900,
+                 size: "Up to 18 m", lengthMeters: 12.0, diet: "Plankton, small fish",
+                 facts: [
+                    "The largest fish alive — and a harmless filter feeder.",
+                    "The pattern of spots on its back is unique, like a fingerprint.",
+                    "It can filter over 6,000 litres of water an hour through its gills."
+                 ], glows: false, accent: Sea.teal),
         Creature(id: "dolphin", name: "Common Dolphin", sci: "Delphinus delphis",
                  zone: 0, appear: 155, rangeTop: 0, rangeBottom: 280,
                  size: "1.7–2.4 m", lengthMeters: 2.2, diet: "Fish, squid",
@@ -155,8 +187,24 @@ enum Ocean {
                     "Pods can number in the thousands, leaping and riding the bow waves of ships.",
                     "Each dolphin has a signature whistle — in effect, its own name."
                  ], glows: false, accent: Sea.aqua),
+        Creature(id: "orca", name: "Orca", sci: "Orcinus orca",
+                 zone: 0, appear: 175, rangeTop: 0, rangeBottom: 300,
+                 size: "Up to 9 m", lengthMeters: 7.0, diet: "Fish, seals, whales",
+                 facts: [
+                    "The ocean's top predator, hunting in coordinated family pods.",
+                    "Each pod has its own dialect of calls, passed down through generations.",
+                    "Different populations specialise — some eat only fish, others only mammals."
+                 ], glows: false, accent: Sea.ink),
 
         // ---------------- Twilight ----------------
+        Creature(id: "comb_jelly", name: "Comb Jelly", sci: "Ctenophora",
+                 zone: 1, appear: 240, rangeTop: 0, rangeBottom: 3000,
+                 size: "1–15 cm", lengthMeters: 0.08, diet: "Plankton, tiny larvae",
+                 facts: [
+                    "Rows of beating hair-like combs push it along, splitting light into rainbows.",
+                    "That shimmer is not bioluminescence — it is light scattering off moving combs.",
+                    "Many species do also glow blue-green when disturbed."
+                 ], glows: true, accent: Sea.glow),
         Creature(id: "sunfish", name: "Ocean Sunfish", sci: "Mola mola",
                  zone: 1, appear: 260, rangeTop: 0, rangeBottom: 600,
                  size: "Up to 3 m tall, 1,000 kg", lengthMeters: 2.0, diet: "Jellyfish, salps",
@@ -165,6 +213,14 @@ enum Ocean {
                     "It basks on its side at the surface to re-warm after deep, cold feeding dives.",
                     "A single female can carry hundreds of millions of eggs — more than any other vertebrate."
                  ], glows: false, accent: Sea.aqua),
+        Creature(id: "nautilus", name: "Chambered Nautilus", sci: "Nautilus pompilius",
+                 zone: 1, appear: 300, rangeTop: 100, rangeBottom: 700,
+                 size: "Shell up to 25 cm", lengthMeters: 0.25, diet: "Shrimp, carrion",
+                 facts: [
+                    "Its coiled shell has survived almost unchanged for hundreds of millions of years.",
+                    "It floats by adjusting gas in the sealed chambers behind it.",
+                    "Around ninety small tentacles feel for food in the dark."
+                 ], glows: false, accent: Sea.gold),
         Creature(id: "lanternfish", name: "Lanternfish", sci: "Myctophidae",
                  zone: 1, appear: 320, rangeTop: 200, rangeBottom: 1000,
                  size: "2–15 cm", lengthMeters: 0.1, diet: "Plankton",
@@ -180,6 +236,14 @@ enum Ocean {
                     "Its thin, silvery body looks just like the blade of a hatchet.",
                     "Belly lights match the faint glow above so predators below see nothing.",
                     "Tube-shaped eyes point permanently upward, watching for prey against the light."
+                 ], glows: true, accent: Sea.glow),
+        Creature(id: "siphonophore", name: "Giant Siphonophore", sci: "Praya dubia",
+                 zone: 1, appear: 480, rangeTop: 200, rangeBottom: 1000,
+                 size: "Up to 40 m", lengthMeters: 30.0, diet: "Small fish, crustaceans",
+                 facts: [
+                    "It can stretch longer than a blue whale — among the longest animals on Earth.",
+                    "Like the man o' war it is a colony of specialised bodies acting as one.",
+                    "A disturbed colony ripples with waves of blue light."
                  ], glows: true, accent: Sea.glow),
         Creature(id: "cookiecutter", name: "Cookiecutter Shark", sci: "Isistius brasiliensis",
                  zone: 1, appear: 500, rangeTop: 85, rangeBottom: 3500,
@@ -197,6 +261,22 @@ enum Ocean {
                     "Tiny hooks on those jaws snag the antennae of passing shrimp.",
                     "So slender it weighs almost nothing despite its ribbon-like length."
                  ], glows: false, accent: Sea.kelp),
+        Creature(id: "spider_crab", name: "Japanese Spider Crab", sci: "Macrocheira kaempferi",
+                 zone: 1, appear: 560, rangeTop: 50, rangeBottom: 600,
+                 size: "Leg span up to 3.7 m", lengthMeters: 3.7, diet: "Carrion, shellfish, plants",
+                 facts: [
+                    "The largest arthropod alive — its legs can span nearly four metres.",
+                    "Some are believed to live for a century on the cold seabed.",
+                    "It decorates its shell with sponges to disappear against the bottom."
+                 ], glows: false, accent: Sea.gold),
+        Creature(id: "glass_squid", name: "Glass Squid", sci: "Cranchiidae",
+                 zone: 1, appear: 600, rangeTop: 200, rangeBottom: 2000,
+                 size: "Up to 30 cm", lengthMeters: 0.3, diet: "Small fish, crustaceans",
+                 facts: [
+                    "Almost completely transparent, so predators look straight through it.",
+                    "Only its eyes and gut stay opaque — and light organs hide their shadow.",
+                    "Threatened, it pulls its head and arms inside its body cavity."
+                 ], glows: true, accent: Sea.glow),
         Creature(id: "giant_squid", name: "Giant Squid", sci: "Architeuthis dux",
                  zone: 1, appear: 650, rangeTop: 300, rangeBottom: 1000,
                  size: "Up to 12–13 m long", lengthMeters: 12.0, diet: "Fish, other squid",
@@ -205,6 +285,14 @@ enum Ocean {
                     "Long ago its washed-up bodies inspired legends of the sea monster 'kraken'.",
                     "It was never filmed alive in the deep until 2012, so rare are the sightings."
                  ], glows: false, accent: Sea.coral),
+        Creature(id: "coelacanth", name: "Coelacanth", sci: "Latimeria chalumnae",
+                 zone: 1, appear: 700, rangeTop: 150, rangeBottom: 700,
+                 size: "Up to 2 m", lengthMeters: 1.8, diet: "Fish, squid",
+                 facts: [
+                    "Thought extinct for 65 million years until one was caught alive in 1938.",
+                    "Its fleshy, limb-like fins hint at how animals first walked onto land.",
+                    "It rests in caves by day and drifts out to hunt at night."
+                 ], glows: false, accent: Sea.kelp),
         Creature(id: "vampire_squid", name: "Vampire Squid", sci: "Vampyroteuthis infernalis",
                  zone: 1, appear: 760, rangeTop: 600, rangeBottom: 1200,
                  size: "Up to 30 cm", lengthMeters: 0.3, diet: "Marine snow, detritus",
@@ -213,6 +301,14 @@ enum Ocean {
                     "Threatened, it turns its cloak-like web inside out over itself like a spiny shield.",
                     "It lives in low-oxygen water that most animals cannot tolerate at all."
                  ], glows: true, accent: Sea.coral),
+        Creature(id: "oarfish", name: "Giant Oarfish", sci: "Regalecus glesne",
+                 zone: 1, appear: 800, rangeTop: 200, rangeBottom: 1000,
+                 size: "Up to 8 m", lengthMeters: 8.0, diet: "Plankton, small squid",
+                 facts: [
+                    "The longest bony fish in the sea, ribboned in silver with a scarlet crest.",
+                    "Sightings of it washed ashore inspired old tales of sea serpents.",
+                    "It swims upright, head to the surface, rippling a long fin."
+                 ], glows: false, accent: Sea.aqua),
         Creature(id: "blobfish", name: "Blobfish", sci: "Psychrolutes marcidus",
                  zone: 1, appear: 900, rangeTop: 600, rangeBottom: 1200,
                  size: "Up to 30 cm", lengthMeters: 0.3, diet: "Crabs, sea urchins, molluscs",
@@ -231,6 +327,22 @@ enum Ocean {
                     "It holds its breath for well over an hour to hunt squid in the lightless deep.",
                     "Its powerful clicks are the loudest sound made by any animal."
                  ], glows: false, accent: Sea.aqua),
+        Creature(id: "frilled_shark", name: "Frilled Shark", sci: "Chlamydoselachus anguineus",
+                 zone: 2, appear: 1150, rangeTop: 500, rangeBottom: 1500,
+                 size: "Up to 2 m", lengthMeters: 1.7, diet: "Squid, fish",
+                 facts: [
+                    "An eel-shaped shark with a body plan little changed in millions of years.",
+                    "Three hundred needle teeth in trident rows hold soft squid fast.",
+                    "It may strike by lunging forward like a snake."
+                 ], glows: false, accent: Sea.violet),
+        Creature(id: "goblin_shark", name: "Goblin Shark", sci: "Mitsukurina owstoni",
+                 zone: 2, appear: 1250, rangeTop: 270, rangeBottom: 1300,
+                 size: "Up to 4 m", lengthMeters: 3.5, diet: "Fish, squid, crustaceans",
+                 facts: [
+                    "Its jaws shoot forward out of its head to snatch prey — then fold back.",
+                    "Pink colour comes from blood vessels showing through translucent skin.",
+                    "A long flat snout is packed with sensors for hunting in the dark."
+                 ], glows: false, accent: Sea.coral),
         Creature(id: "colossal_squid", name: "Colossal Squid", sci: "Mesonychoteuthis hamiltoni",
                  zone: 2, appear: 1400, rangeTop: 1000, rangeBottom: 2200,
                  size: "Up to 10 m, 500 kg", lengthMeters: 10.0, diet: "Fish, other squid",
@@ -414,6 +526,31 @@ enum Ocean {
         Landmark(id: "challenger",depth: 10_935, title: "Challenger Deep",   note: "The Mariana Trench floor — the deepest known point."),
     ]
 
+    // MARK: - Biomes
+
+    static let biomes: [Biome] = [
+        Biome(id: "reef", name: "Coral Reef", depth: 20, art: "scene_reef",
+              blurb: "Built by tiny animals over centuries, reefs cover a sliver of the seafloor yet shelter around a quarter of all marine species.",
+              accent: Sea.coral),
+        Biome(id: "kelp", name: "Kelp Forest", depth: 30, art: "scene_kelp",
+              blurb: "Cool-water forests where kelp can grow half a metre a day, sheltering otters, fish and urchins among the stipes.",
+              accent: Sea.kelp),
+        Biome(id: "whalefall", name: "Whale Fall", depth: 2_500, art: "scene_whalefall",
+              blurb: "When a whale dies and sinks, its body feeds a whole community for decades — first scavengers, then bone-eating worms.",
+              accent: Sea.ink),
+        Biome(id: "vent", name: "Hydrothermal Vents", depth: 2_400, art: "scene_vent",
+              blurb: "Mineral chimneys gush water hot enough to melt lead. Bacteria here feed on chemistry, not sunlight, powering the whole vent community.",
+              accent: Sea.coral),
+        Biome(id: "brine", name: "Brine Pool", depth: 1_000, art: "scene_brine",
+              blurb: "Water so salty it sinks into pools with their own shorelines and waves — an underwater lake, lethal to most animals that swim in.",
+              accent: Sea.teal),
+        Biome(id: "trench", name: "Trench Floor", depth: 10_000, art: "scene_trench",
+              blurb: "Steep walls funnel sinking food down into the deepest places on Earth, where scavengers gather under crushing pressure.",
+              accent: Sea.violet),
+    ]
+
+    static func biome(_ id: String) -> Biome? { biomes.first { $0.id == id } }
+
     // MARK: - Awards
 
     static let awards: [Award] = [
@@ -477,6 +614,36 @@ enum Ocean {
               accent: Sea.gold,
               requirement: { $0.discoveredCount >= Ocean.total },
               progress: { min(1, Double($0.discoveredCount)/Double(Ocean.total)) }),
+        Award(id: "vessel_all", title: "Full Fleet",
+              detail: "Unlock every vessel.",
+              accent: Sea.gold,
+              requirement: { Ranks.unlockedVessels(xp: $0.xp).count >= Vessels.all.count },
+              progress: { min(1, Double(Ranks.unlockedVessels(xp: $0.xp).count) / Double(Vessels.all.count)) }),
+        Award(id: "rank_mid", title: "Submersible Pilot",
+              detail: "Reach the rank of Submersible Pilot.",
+              accent: Sea.violet,
+              requirement: { $0.rank.number >= 5 },
+              progress: { min(1, Double($0.xp) / 300.0) }),
+        Award(id: "rank_max", title: "Master of the Abyss",
+              detail: "Reach the highest diver rank.",
+              accent: Sea.gold,
+              requirement: { $0.rank.number >= 8 },
+              progress: { min(1, Double($0.xp) / 900.0) }),
+        Award(id: "exp_first", title: "Expedition Log",
+              detail: "Complete your first daily expedition.",
+              accent: Sea.aqua,
+              requirement: { !$0.expeditionHistory.isEmpty },
+              progress: { $0.expeditionHistory.isEmpty ? 0 : 1 }),
+        Award(id: "exp_five", title: "Seasoned Diver",
+              detail: "Complete 5 daily expeditions.",
+              accent: Sea.teal,
+              requirement: { $0.expeditionHistory.count >= 5 },
+              progress: { min(1, Double($0.expeditionHistory.count) / 5.0) }),
+        Award(id: "zones_all", title: "Every Layer",
+              detail: "Visit all five ocean zones.",
+              accent: Sea.kelp,
+              requirement: { $0.zonesVisited.count >= Ocean.zones.count },
+              progress: { min(1, Double($0.zonesVisited.count) / Double(Ocean.zones.count)) }),
     ]
 
     // MARK: - Glossary
