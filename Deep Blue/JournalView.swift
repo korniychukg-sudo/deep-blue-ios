@@ -17,6 +17,7 @@ struct JournalView: View {
                     BannerHeader(image: "banner_journal",
                                  title: "Field Journal",
                                  caption: "Every creature you have found")
+                    RankHeroCard()
                     overviewCard
 
                     ForEach(Ocean.zones) { zone in
@@ -46,6 +47,8 @@ struct JournalView: View {
                         .font(.deepBody(12)).foregroundColor(Sea.inkSoft)
                     Text("Deepest dive: \(store.deepestReached.formattedDepth) m")
                         .font(.deepBody(12, .semibold)).foregroundColor(Sea.aqua)
+                    Text("\(store.expeditionHistory.count) expeditions completed")
+                        .font(.deepBody(12, .semibold)).foregroundColor(Sea.gold)
                 }
                 Spacer()
             }

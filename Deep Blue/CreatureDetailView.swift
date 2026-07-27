@@ -99,6 +99,37 @@ struct CreatureDetailView: View {
                 }
                 Text("Diet: \(creature.diet)")
                     .font(.deepBody(13)).foregroundColor(Sea.inkSoft)
+                Divider().background(Sea.stroke.opacity(0.3))
+                if store.hasProfile {
+                    VStack(alignment: .leading, spacing: 7) {
+                        Text(BodyScale.sizePhrase(creature: creature, heightCM: store.profileHeightCM))
+                            .font(.deepBody(13, .bold)).foregroundColor(Sea.glow)
+                        GeometryReader { g in
+                            let ratio = BodyScale.sizeRatio(creature: creature, heightCM: store.profileHeightCM)
+                            // Reserve room for the trailing label so the longer bar never
+                            // grows to the full track width and pushes its own label off-screen.
+                            let avail = max(20, g.size.width - 70)
+                            let youW = ratio >= 1 ? avail / CGFloat(max(1, ratio)) : avail
+                            let creW = ratio >= 1 ? avail : avail * CGFloat(ratio)
+                            VStack(alignment: .leading, spacing: 5) {
+                                HStack(spacing: 6) {
+                                    Capsule().fill(Sea.inkFaint).frame(width: max(6, youW), height: 8)
+                                    Text("you").font(.deepBody(10, .semibold)).foregroundColor(Sea.inkFaint)
+                                }
+                                HStack(spacing: 6) {
+                                    Capsule().fill(creature.accent).frame(width: max(6, creW), height: 8)
+                                    Text(creature.name).font(.deepBody(10, .semibold))
+                                        .foregroundColor(creature.accent).lineLimit(1)
+                                }
+                            }
+                        }
+                        .frame(height: 34)
+                    }
+                } else {
+                    Text("Add your height in More to compare yourself with this animal.")
+                        .font(.deepBody(12)).foregroundColor(Sea.inkFaint)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
     }
