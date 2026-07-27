@@ -39,6 +39,7 @@ struct ZonesView: View {
 
                     Color.clear.frame(height: 90)
                 }
+                .adaptiveColumn()
                 .padding(.horizontal, 16).padding(.top, 8)
             }
         }

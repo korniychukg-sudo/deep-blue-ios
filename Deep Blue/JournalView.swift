@@ -4,7 +4,10 @@ struct JournalView: View {
     @EnvironmentObject var store: DeepStore
     @State private var selected: Creature? = nil
 
-    private let cols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @Environment(\.horizontalSizeClass) private var hSize
+    private var cols: [GridItem] {
+        Adaptive.grid(Adaptive.columns(2, 4, isRegular: hSize == .regular))
+    }
 
     var body: some View {
         ZStack {
@@ -21,6 +24,7 @@ struct JournalView: View {
                     }
                     Color.clear.frame(height: 90)
                 }
+                .adaptiveColumn()
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
             }

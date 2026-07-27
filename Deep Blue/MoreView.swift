@@ -5,7 +5,10 @@ struct MoreView: View {
     @State private var showPrivacy = false
     @State private var showReset = false
 
-    private let awardCols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @Environment(\.horizontalSizeClass) private var hSize
+    private var awardCols: [GridItem] {
+        Adaptive.grid(Adaptive.columns(2, 3, isRegular: hSize == .regular))
+    }
 
     var body: some View {
         ZStack {
@@ -22,6 +25,7 @@ struct MoreView: View {
                     aboutSection
                     Color.clear.frame(height: 90)
                 }
+                .adaptiveColumn()
                 .padding(.horizontal, 16).padding(.top, 8)
             }
         }
