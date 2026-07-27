@@ -50,9 +50,11 @@ enum ExpeditionEngine {
                               title: "Twilight Survey",
                               detail: "Find 2 creatures of the Twilight Zone.", target: 2)
         case 6:
-            return Expedition(id: "d\(dayIndex)", kind: .visitZone(4),
+            let hadal = 4
+            return Expedition(id: "d\(dayIndex)", kind: .visitZone(hadal),
                               title: "Trench Run",
-                              detail: "Reach the Hadal Zone, past 6,000 m.", target: 6_000)
+                              detail: "Reach the \(Ocean.zone(hadal).name), past \(Ocean.zone(hadal).top.formattedDepth) m.",
+                              target: Ocean.zone(hadal).top)
         default:
             return Expedition(id: "d\(dayIndex)", kind: .findAny(5),
                               title: "Field Day",
