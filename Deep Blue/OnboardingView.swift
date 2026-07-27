@@ -10,11 +10,11 @@ struct OnboardingView: View {
     }
     private let pages: [Page] = [
         Page(title: "Welcome to Deep Blue",
-             body: "Scroll down and descend from the sunlit surface all the way to the floor of the deepest ocean trench — over 10 kilometres straight down."),
-        Page(title: "Meet the Deep",
-             body: "Thirty-six real ocean animals wait at their true depths. Tap one as you pass to discover it and add it to your journal, with facts about how it lives."),
-        Page(title: "Zones, Scale & Awards",
-             body: "Pass landmarks — from the scuba limit to the Titanic to Challenger Deep — that reveal just how deep the ocean goes. Explore five distinct zones and earn awards as you go."),
+             body: "Descend from the sunlit surface to the floor of the deepest ocean trench — over 10 kilometres straight down, on one continuous scale."),
+        Page(title: "Pilot Your Craft",
+             body: "Begin a descent and your vessel sinks for you. Below 1,000 m only your lamp is left, and creatures drift into the beam out of the dark."),
+        Page(title: "Earn the Depths",
+             body: "Identify 50 real animals at their true depths, complete a new expedition each day, and rise through eight diver ranks — each one unlocking a craft that reaches further down."),
     ]
 
     var body: some View {
