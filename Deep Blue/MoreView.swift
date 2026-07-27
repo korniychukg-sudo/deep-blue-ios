@@ -4,8 +4,12 @@ struct MoreView: View {
     @EnvironmentObject var store: DeepStore
     @State private var showPrivacy = false
     @State private var showReset = false
+    @State private var showVessels = false
 
-    private let awardCols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @Environment(\.horizontalSizeClass) private var hSize
+    private var awardCols: [GridItem] {
+        Adaptive.grid(Adaptive.columns(2, 3, isRegular: hSize == .regular))
+    }
 
     var body: some View {
         ZStack {
@@ -18,10 +22,13 @@ struct MoreView: View {
 
                     factCard
                     awardsSection
+                    profileSection
+                    vesselSection
                     settingsSection
                     aboutSection
                     Color.clear.frame(height: 90)
                 }
+                .adaptiveColumn()
                 .padding(.horizontal, 16).padding(.top, 8)
             }
         }
@@ -30,6 +37,9 @@ struct MoreView: View {
             DeepWebPanel(urlString: "https://example.com")
                 .edgesIgnoringSafeArea(.bottom)
                 .background(Color.black.ignoresSafeArea())
+        }
+        .sheet(isPresented: $showVessels) {
+            VesselPickerView().environmentObject(store)
         }
         .alert("Reset all progress?", isPresented: $showReset) {
             Button("Reset", role: .destructive) {
@@ -80,6 +90,80 @@ struct MoreView: View {
                               progress: award.progress(store))
                 }
             }
+        }
+    }
+
+    // MARK: - Profile & vessel
+
+    private var profileSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "About you",
+                          caption: "Optional — makes depth and size personal")
+            GlassCard {
+                VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("Height").font(.deepBody(14, .semibold)).foregroundColor(Sea.ink)
+                            Spacer()
+                            Text(store.profileHeightCM > 0
+                                 ? String(format: "%.0f cm", store.profileHeightCM)
+                                 : "not set")
+                                .font(.deepMono(13, .bold)).foregroundColor(Sea.aqua)
+                        }
+                        Slider(value: $store.profileHeightCM, in: 0...220, step: 1)
+                            .accentColor(Sea.aqua)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("Weight").font(.deepBody(14, .semibold)).foregroundColor(Sea.ink)
+                            Spacer()
+                            Text(store.profileWeightKG > 0
+                                 ? String(format: "%.0f kg", store.profileWeightKG)
+                                 : "not set")
+                                .font(.deepMono(13, .bold)).foregroundColor(Sea.aqua)
+                        }
+                        Slider(value: $store.profileWeightKG, in: 0...200, step: 1)
+                            .accentColor(Sea.aqua)
+                    }
+                    if store.hasProfile {
+                        Text(BodyScale.pressurePhrase(depth: 1_000,
+                                                      heightCM: store.profileHeightCM,
+                                                      weightKG: store.profileWeightKG)
+                             + " — at 1,000 m.")
+                            .font(.deepBody(12)).foregroundColor(Sea.glow)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button { store.clearProfile() } label: {
+                            Text("Clear").font(.deepBody(13, .semibold)).foregroundColor(Sea.coral)
+                        }
+                    }
+                    Text("Stored only on this device.")
+                        .font(.deepBody(11)).foregroundColor(Sea.inkFaint)
+                }
+            }
+        }
+    }
+
+    private var vesselSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "Your craft",
+                          caption: "\(Ranks.unlockedVessels(xp: store.xp).count) of \(Vessels.all.count) unlocked")
+            Button { showVessels = true } label: {
+                GlassCard(tint: Sea.panel) {
+                    HStack(spacing: 12) {
+                        ArtImage(name: store.vessel.art, contentMode: .fit, fallback: .clear)
+                            .frame(width: 58, height: 44)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(store.vessel.name)
+                                .font(.deepBody(15, .bold)).foregroundColor(Sea.ink)
+                            Text("Reaches \(store.vessel.limitLabel)")
+                                .font(.deepBody(12)).foregroundColor(Sea.inkSoft)
+                        }
+                        Spacer()
+                        ChevronGlyph(pointing: .trailing, size: 15, color: Sea.inkFaint)
+                    }
+                }
+            }
+            .buttonStyle(PressStyle())
         }
     }
 

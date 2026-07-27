@@ -23,6 +23,15 @@
 		DB0000000000000000000114 /* JournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000014 /* JournalView.swift */; };
 		DB0000000000000000000115 /* ZonesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000015 /* ZonesView.swift */; };
 		DB0000000000000000000116 /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000016 /* MoreView.swift */; };
+		DB0000000000000000000130 /* VesselData.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000030 /* VesselData.swift */; };
+		DB0000000000000000000131 /* RankSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000031 /* RankSystem.swift */; };
+		DB0000000000000000000132 /* ExpeditionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000032 /* ExpeditionEngine.swift */; };
+		DB0000000000000000000133 /* BodyScale.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000033 /* BodyScale.swift */; };
+		DB0000000000000000000136 /* Adaptive.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000036 /* Adaptive.swift */; };
+		DB0000000000000000000134 /* DescentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000034 /* DescentView.swift */; };
+		DB0000000000000000000135 /* VesselPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000035 /* VesselPickerView.swift */; };
+		DB0000000000000000000137 /* SonarLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000037 /* SonarLayer.swift */; };
+		DB0000000000000000000138 /* RankEmblem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000038 /* RankEmblem.swift */; };
 		DB0000000000000000000120 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000020 /* Assets.xcassets */; };
 		DB0000000000000000000121 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000021 /* Art */; };
 		DB0000000000000000000122 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000024 /* PrivacyInfo.xcprivacy */; };
@@ -45,6 +54,15 @@
 		DB0000000000000000000014 /* JournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalView.swift; sourceTree = "<group>"; };
 		DB0000000000000000000015 /* ZonesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZonesView.swift; sourceTree = "<group>"; };
 		DB0000000000000000000016 /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000030 /* VesselData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VesselData.swift; sourceTree = "<group>"; };
+		DB0000000000000000000031 /* RankSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankSystem.swift; sourceTree = "<group>"; };
+		DB0000000000000000000032 /* ExpeditionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpeditionEngine.swift; sourceTree = "<group>"; };
+		DB0000000000000000000033 /* BodyScale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyScale.swift; sourceTree = "<group>"; };
+		DB0000000000000000000036 /* Adaptive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Adaptive.swift; sourceTree = "<group>"; };
+		DB0000000000000000000034 /* DescentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DescentView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000035 /* VesselPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VesselPickerView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000037 /* SonarLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonarLayer.swift; sourceTree = "<group>"; };
+		DB0000000000000000000038 /* RankEmblem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankEmblem.swift; sourceTree = "<group>"; };
 		DB0000000000000000000020 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DB0000000000000000000021 /* Art */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Art; sourceTree = "<group>"; };
 		DB0000000000000000000022 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -90,6 +108,15 @@
 				DB0000000000000000000014 /* JournalView.swift */,
 				DB0000000000000000000015 /* ZonesView.swift */,
 				DB0000000000000000000016 /* MoreView.swift */,
+				DB0000000000000000000030 /* VesselData.swift */,
+				DB0000000000000000000031 /* RankSystem.swift */,
+				DB0000000000000000000032 /* ExpeditionEngine.swift */,
+				DB0000000000000000000033 /* BodyScale.swift */,
+				DB0000000000000000000036 /* Adaptive.swift */,
+				DB0000000000000000000034 /* DescentView.swift */,
+				DB0000000000000000000035 /* VesselPickerView.swift */,
+				DB0000000000000000000037 /* SonarLayer.swift */,
+				DB0000000000000000000038 /* RankEmblem.swift */,
 				DB0000000000000000000020 /* Assets.xcassets */,
 				DB0000000000000000000021 /* Art */,
 				DB0000000000000000000022 /* Info.plist */,
@@ -193,6 +220,15 @@
 				DB0000000000000000000114 /* JournalView.swift in Sources */,
 				DB0000000000000000000115 /* ZonesView.swift in Sources */,
 				DB0000000000000000000116 /* MoreView.swift in Sources */,
+				DB0000000000000000000130 /* VesselData.swift in Sources */,
+				DB0000000000000000000131 /* RankSystem.swift in Sources */,
+				DB0000000000000000000132 /* ExpeditionEngine.swift in Sources */,
+				DB0000000000000000000133 /* BodyScale.swift in Sources */,
+				DB0000000000000000000136 /* Adaptive.swift in Sources */,
+				DB0000000000000000000134 /* DescentView.swift in Sources */,
+				DB0000000000000000000135 /* VesselPickerView.swift in Sources */,
+				DB0000000000000000000137 /* SonarLayer.swift in Sources */,
+				DB0000000000000000000138 /* RankEmblem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -338,7 +374,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -367,7 +403,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};

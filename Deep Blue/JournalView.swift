@@ -4,7 +4,10 @@ struct JournalView: View {
     @EnvironmentObject var store: DeepStore
     @State private var selected: Creature? = nil
 
-    private let cols = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @Environment(\.horizontalSizeClass) private var hSize
+    private var cols: [GridItem] {
+        Adaptive.grid(Adaptive.columns(2, 4, isRegular: hSize == .regular))
+    }
 
     var body: some View {
         ZStack {
@@ -14,6 +17,7 @@ struct JournalView: View {
                     BannerHeader(image: "banner_journal",
                                  title: "Field Journal",
                                  caption: "Every creature you have found")
+                    RankHeroCard()
                     overviewCard
 
                     ForEach(Ocean.zones) { zone in
@@ -21,6 +25,7 @@ struct JournalView: View {
                     }
                     Color.clear.frame(height: 90)
                 }
+                .adaptiveColumn()
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
             }
@@ -42,6 +47,8 @@ struct JournalView: View {
                         .font(.deepBody(12)).foregroundColor(Sea.inkSoft)
                     Text("Deepest dive: \(store.deepestReached.formattedDepth) m")
                         .font(.deepBody(12, .semibold)).foregroundColor(Sea.aqua)
+                    Text("At least \(store.expeditionHistory.count) expeditions completed")
+                        .font(.deepBody(12, .semibold)).foregroundColor(Sea.gold)
                 }
                 Spacer()
             }

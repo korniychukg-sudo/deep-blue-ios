@@ -35,6 +35,7 @@ struct Creature: Identifiable {
     let rangeTop: Int        // habitat range, metres
     let rangeBottom: Int
     let size: String
+    let lengthMeters: Double     // typical adult length, for the size-vs-you comparison
     let diet: String
     let facts: [String]
     let glows: Bool
@@ -114,4 +115,15 @@ enum OceanPhysics {
         if l > 0.01 { return "Faint" }
         return "Near dark"
     }
+}
+
+// MARK: - Biome (a distinctive deep-sea habitat)
+
+struct Biome: Identifiable {
+    let id: String
+    let name: String
+    let depth: Int          // representative depth, metres
+    let art: String         // scene_<id>.png
+    let blurb: String
+    let accent: Color
 }
