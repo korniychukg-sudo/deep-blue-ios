@@ -301,6 +301,13 @@ def draw_shark(spec):
         prof=math.sin(math.pi*(t**0.75))
         pts.append((x, cy+H*0.45*prof))
     mask=poly_mask(pts)
+    # hammerhead: opt-in transverse bar (cephalofoil) replacing the pointed snout
+    hammer=spec.get("hammer",False)
+    hbx=x1-L*0.05; hbar_r=L*0.032; hbar_halfh=H*0.7
+    if hammer:
+        bar_pts=(ellipse_pts(hbx,cy-hbar_halfh,hbar_r,hbar_r,20,math.pi,2*math.pi)
+                 + ellipse_pts(hbx,cy+hbar_halfh,hbar_r,hbar_r,20,0,math.pi))
+        mask=union_mask(mask, poly_mask(bar_pts))
     add_body_glow(c, mask, glow, alpha=60, blur=55)
     # tail (heterocercal, upper lobe bigger)
     xt=x0
@@ -324,7 +331,11 @@ def draw_shark(spec):
     hm=poly_mask(hb).filter(ImageFilter.GaussianBlur(14*SS)).point(lambda v: clampi(v*0.5))
     solid=Image.new("RGBA",c.size,rgb(mix(top,(255,255,255),0.55))+(255,))
     c.alpha_composite(Image.composite(solid, Image.new("RGBA",c.size,(0,0,0,0)), hm))
-    eye(c, cx+L*0.32, cy-H*0.08, spec.get("eyeR",14))
+    if hammer:
+        eye(c, hbx, cy-hbar_halfh, spec.get("eyeR",13))
+        eye(c, hbx, cy+hbar_halfh, spec.get("eyeR",13))
+    else:
+        eye(c, cx+L*0.32, cy-H*0.08, spec.get("eyeR",14))
     # mouth line
     gd.line([((cx+L*0.42)*SS,(cy+H*0.18)*SS),((cx+L*0.2)*SS,(cy+H*0.28)*SS)], fill=(20,28,38,200), width=int(3*SS))
     return finalize(c)
@@ -365,11 +376,28 @@ def draw_cetacean(spec):
     # flipper
     fp=[(cx+L*0.05,cy+H*0.18),(cx-L*0.12,cy+H*0.66),(cx-L*0.02,cy+H*0.2)]
     c.alpha_composite(clip_grad(poly_mask(fp), mix(top,bot,0.5), bot))
-    # belly highlight
-    hb=[(x0+L*0.12,cy+H*0.05),(cx+L*0.35,cy-H*0.02),(cx+L*0.3,cy+H*0.38),(x0+L*0.18,cy+H*0.4)]
-    hm=poly_mask(hb).filter(ImageFilter.GaussianBlur(16*SS)).point(lambda v: clampi(v*0.55))
-    solid=Image.new("RGBA",c.size,rgb(mix(top,(255,255,255),0.6))+(255,))
-    c.alpha_composite(Image.composite(solid, Image.new("RGBA",c.size,(0,0,0,0)), hm))
+    patch=spec.get("patch",False)
+    if patch:
+        # orca: crisp white belly patch, clipped to the body silhouette
+        white=(250,250,252,255)
+        bp=[(x0+L*0.08,cy+H*0.03),(cx-L*0.08,cy-H*0.06),(cx+L*0.16,cy-H*0.10),
+            (cx+L*0.34,cy+H*0.06),(cx+L*0.28,cy+H*0.36),(cx-L*0.04,cy+H*0.40),
+            (x0+L*0.14,cy+H*0.28)]
+        bpm=ImageChops.darker(poly_mask(bp), mask)
+        bpm=bpm.filter(ImageFilter.GaussianBlur(3*SS))
+        c.alpha_composite(Image.composite(Image.new("RGBA",c.size,white), Image.new("RGBA",c.size,(0,0,0,0)), bpm))
+        # white eye patch, swept up and back from the eye
+        ex,ey=cx+L*0.30,cy-H*0.14
+        ep=ellipse_pts(ex,ey,L*0.075,H*0.18,40)
+        epm=ImageChops.darker(poly_mask(ep), mask)
+        epm=epm.filter(ImageFilter.GaussianBlur(2*SS))
+        c.alpha_composite(Image.composite(Image.new("RGBA",c.size,white), Image.new("RGBA",c.size,(0,0,0,0)), epm))
+    else:
+        # belly highlight
+        hb=[(x0+L*0.12,cy+H*0.05),(cx+L*0.35,cy-H*0.02),(cx+L*0.3,cy+H*0.38),(x0+L*0.18,cy+H*0.4)]
+        hm=poly_mask(hb).filter(ImageFilter.GaussianBlur(16*SS)).point(lambda v: clampi(v*0.55))
+        solid=Image.new("RGBA",c.size,rgb(mix(top,(255,255,255),0.6))+(255,))
+        c.alpha_composite(Image.composite(solid, Image.new("RGBA",c.size,(0,0,0,0)), hm))
     eye(c, cx+L*0.33, cy-H*0.05, spec.get("eyeR",12))
     # mouth line
     gd=ImageDraw.Draw(c)
@@ -479,6 +507,88 @@ def draw_jelly(spec):
     # inner ring detail
     id_=ImageDraw.Draw(c)
     id_.ellipse([(cx-R*0.5)*SS,(cy-R*0.3)*SS,(cx+R*0.5)*SS,(cy+R*0.35)*SS], outline=rgb(mix(top,(255,255,255),0.5))+(140,), width=int(3*SS))
+    return finalize(c)
+
+# ---- nautilus ------------------------------------------------------------------
+
+def draw_nautilus(spec):
+    """Chambered nautilus: a logarithmic-spiral shell, radial chamber dividers,
+    reddish-brown radiating stripes, a small cluster of tentacles at the
+    aperture and a dark eye — not a jellyfish."""
+    c=new_canvas()
+    cx,cy=CW*0.48,CH*0.52
+    R=spec.get("R",165)
+    top=spec.get("top",(245,225,200)); bot=spec.get("bot",(180,120,90))
+    glow=spec.get("glow",(230,190,150))
+    stripe=spec.get("stripe",(150,70,48))
+
+    turns=2.45
+    theta0=0.35
+    theta1=theta0+turns*2*math.pi
+    b=0.235
+    a=R/math.exp(b*theta1)
+    ROT=2.0   # rotate the whole coil so the aperture opens to the lower-right
+    squash=0.92
+    steps=280
+
+    def outer_r(th): return a*math.exp(b*th)
+    def pos(th, r):
+        return (cx+r*math.cos(th+ROT), cy+r*math.sin(th+ROT)*squash)
+
+    thetas=[theta0+(theta1-theta0)*i/steps for i in range(steps+1)]
+    outer_pts=[pos(th, outer_r(th)) for th in thetas]
+    inner_pts=[pos(th, outer_r(th)*0.55) for th in reversed(thetas)]
+    shell_pts=outer_pts+inner_pts
+    mask=poly_mask(shell_pts)
+    add_body_glow(c, mask, glow, alpha=95, blur=50)
+    c.alpha_composite(clip_grad(mask, top, bot))
+
+    # reddish-brown stripes radiating across the outer whorl
+    nstripe=11
+    for i in range(nstripe):
+        th=theta0+(theta1-theta0)*(i+0.4)/nstripe
+        r_out=outer_r(th); r_in=r_out*0.32
+        wa=0.055
+        wedge=[pos(th-wa,r_in), pos(th+wa,r_in), pos(th+wa,r_out), pos(th-wa,r_out)]
+        wm=ImageChops.darker(poly_mask(wedge), mask)
+        c.alpha_composite(Image.composite(Image.new("RGBA",c.size,rgb(stripe)+(210,)),
+                                           Image.new("RGBA",c.size,(0,0,0,0)), wm))
+
+    # chamber-divider lines
+    dd=ImageDraw.Draw(c)
+    divcol=rgb(mix(bot,(40,22,14),0.35))+(170,)
+    ndiv=14
+    for i in range(ndiv):
+        th=theta0+(theta1-theta0)*i/(ndiv-1)
+        r_out=outer_r(th); r_in=r_out*0.55
+        p0=pos(th,r_in); p1=pos(th,r_out)
+        dd.line([(p0[0]*SS,p0[1]*SS),(p1[0]*SS,p1[1]*SS)], fill=divcol, width=int(2*SS))
+
+    # soft rim highlight along the outer edge of the final whorl
+    rim_th=[theta0+(theta1-theta0)*i/120 for i in range(121)]
+    rim_pts=[pos(th, outer_r(th)*1.0) for th in rim_th]
+    rd=ImageDraw.Draw(c)
+    rd.line([(x*SS,y*SS) for (x,y) in rim_pts], fill=rgb(mix(top,(255,255,255),0.5))+(90,), width=int(2*SS))
+
+    # tentacles clustered at the aperture (the open end of the final whorl)
+    ap_th=theta1; ap_r=outer_r(ap_th)*0.78
+    apx,apy=pos(ap_th, ap_r)
+    dirx,diry=math.cos(ap_th+ROT), math.sin(ap_th+ROT)*squash
+    td=ImageDraw.Draw(c)
+    ntent=9
+    for i in range(ntent):
+        spread=(i/(ntent-1)-0.5)*1.1
+        length=R*(0.45+0.12*math.sin(i*1.7))
+        pts=[]
+        for k in range(14):
+            kt=k/13
+            xx=apx+dirx*length*kt + spread*length*0.6*kt - diry*10*math.sin(kt*4+i)
+            yy=apy+diry*length*kt - spread*length*0.35*kt + dirx*10*math.sin(kt*4+i)
+            pts.append((xx*SS,yy*SS))
+        td.line(pts, fill=rgb(mix(top,glow,0.45))+(200,), width=int(3*SS))
+
+    # eye near the aperture
+    eye(c, apx-diry*R*0.14, apy+dirx*R*0.14, spec.get("eyeR",11))
     return finalize(c)
 
 # ---- squid / octopus ----------------------------------------------------------
@@ -1111,6 +1221,21 @@ ROSTER = {
  "amphipod":      lambda: draw_amphipod(dict()),
  "hadal_cucumber":lambda: draw_seapig(dict(top=(200,215,225),bot=(150,175,195),glow=(180,210,230))),
  "xenophyophore": lambda: draw_xeno(dict()),
+ # new (v2 expedition)
+ "whale_shark":   lambda: draw_shark(dict(L=680,H=210,top=(90,110,135),bot=(35,48,68),glow=(90,130,180))),
+ "orca":          lambda: draw_cetacean(dict(L=660,H=200,top=(35,38,46),bot=(12,13,18),glow=(90,110,140),dorsal=True,patch=True)),
+ "hammerhead":    lambda: draw_shark(dict(L=600,H=150,top=(130,140,155),bot=(50,62,80),glow=(110,145,185),hammer=True)),
+ "nautilus":      lambda: draw_nautilus(dict(R=165,top=(245,225,200),bot=(180,120,90),glow=(230,190,150))),
+ "coelacanth":    lambda: draw_fish(dict(L=560,H=190,top=(70,95,120),bot=(25,40,60),glow=(80,130,170),tail="round",dorsal="low",eyeR=15)),
+ "oarfish":       lambda: draw_eel(dict(L=800,H=44,top=(200,205,220),bot=(90,105,130),glow=(150,180,220))),
+ "frilled_shark": lambda: draw_eel(dict(L=760,H=52,top=(110,95,90),bot=(45,38,36),glow=(120,100,95),head_big=True)),
+ "goblin_shark":  lambda: draw_shark(dict(L=600,H=150,top=(225,180,185),bot=(120,80,90),glow=(215,160,170))),
+ "spider_crab":   lambda: draw_seaspider(dict()),
+ "siphonophore":  lambda: draw_jelly(dict(R=120,top=(200,235,255),bot=(110,170,220),glow=(150,215,255),tentacles=30,longtent=True)),
+ "comb_jelly":    lambda: draw_jelly(dict(R=140,top=(210,240,255),bot=(140,180,235),glow=(170,220,255),tentacles=12,crown=True)),
+ "glass_squid":   lambda: draw_squid(dict(L=300,Wd=120,top=(200,230,245),bot=(120,160,200),glow=(170,215,245),arms=8,tentacles=True,eyeR=24,eyeglow=(150,225,255))),
+ "sea_angel":     lambda: draw_jelly(dict(R=110,top=(255,200,215),bot=(200,110,140),glow=(250,170,200),tentacles=8,oral=True)),
+ "giant_clam":    lambda: draw_xeno(dict()),
 }
 
 def gen_creatures():
@@ -1130,6 +1255,10 @@ SLUG_ZONE = {
  "anglerfish":2,"gulper_eel":2,"sperm_whale":2,"giant_isopod":2,"dumbo_octopus":2,"fangtooth":2,"barreleye":2,"colossal_squid":2,"dragonfish":2,
  "tripod_fish":3,"sea_pig":3,"grenadier":3,"atolla_jelly":3,"sea_spider":3,"tube_worm":3,"yeti_crab":3,
  "snailfish":4,"amphipod":4,"hadal_cucumber":4,"xenophyophore":4,
+ "whale_shark":0,"orca":0,"hammerhead":0,"giant_clam":0,"sea_angel":0,
+ "nautilus":1,"coelacanth":1,"oarfish":1,"siphonophore":1,"comb_jelly":1,"glass_squid":1,
+ "frilled_shark":2,"goblin_shark":2,
+ "spider_crab":3,
 }
 CARD_TINT = [ (40,110,150),(20,70,120),(12,45,90),(8,28,66),(6,18,46) ]
 
@@ -1241,6 +1370,153 @@ def gen_banners():
         img.convert("RGB").save(os.path.join(OUT,name+".png"))
         print("  ",name)
 
+# ============================================================ BIOME SCENES
+
+BIOMES = [
+    ("scene_reef",   (30,140,175), (8,60,105),  (255,150,120)),
+    ("scene_kelp",   (25,110,120), (6,45,60),   (120,200,120)),
+    ("scene_whalefall", (10,45,90), (3,16,40),  (200,205,215)),
+    ("scene_vent",   (14,30,60),  (4,10,24),    (255,120,90)),
+    ("scene_brine",  (8,26,58),   (2,9,22),     (150,220,230)),
+    ("scene_trench", (5,16,40),   (1,5,14),     (120,160,220)),
+]
+
+def gen_scenes():
+    W, H = 1400, 900
+    for name, top, bot, accent in BIOMES:
+        if not want(name):
+            continue
+        img = vgrad(W, H, top, bot).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        import random as _r
+        _r.seed(hash(name) % 9999)
+
+        if name == "scene_reef":
+            for i in range(26):                       # coral fans
+                x = _r.randint(0, W); y = H - _r.randint(0, 260)
+                h = _r.randint(90, 240)
+                col = (_r.randint(200,255), _r.randint(90,160), _r.randint(90,170))
+                for b in range(5):
+                    d.line([(x, y), (x + _r.randint(-60, 60), y - h)], fill=col + (190,), width=_r.randint(5, 12))
+        elif name == "scene_kelp":
+            for i in range(22):                       # kelp stipes
+                x = _r.randint(0, W)
+                pts = [(x + 34 * math.sin(k / 3.0 + i), H - k * 26) for k in range(34)]
+                d.line(pts, fill=(90, 170, 110, 200), width=_r.randint(7, 14))
+        elif name == "scene_whalefall":
+            cx, cy = W * 0.5, H * 0.66                # ribcage on the seafloor
+            d.ellipse([cx-330, cy-40, cx+330, cy+90], fill=(220, 222, 228, 70))
+            for i in range(11):
+                t = i / 10.0
+                x = cx - 300 + 600 * t
+                d.arc([x-56, cy-190, x+56, cy+60], 200, 340, fill=(232, 234, 240, 225), width=11)
+            d.line([(cx-330, cy+20), (cx+330, cy+20)], fill=(240, 242, 246, 220), width=9)
+        elif name == "scene_vent":
+            for (x, w, h) in [(W*0.28, 90, 380), (W*0.52, 130, 470), (W*0.75, 80, 320)]:
+                d.polygon([(x-w, H), (x-w*0.4, H-h), (x+w*0.4, H-h), (x+w, H)], fill=(28, 24, 30, 255))
+                plume = soft_glow((W, H), lambda dd, x=x, h=h: dd.ellipse(
+                    [x-70, H-h-260, x+70, H-h+40], fill=255), (60, 70, 90), blur=60, alpha=150)
+                img.alpha_composite(plume)
+                g = soft_glow((W, H), lambda dd, x=x, h=h: dd.ellipse(
+                    [x-34, H-h-30, x+34, H-h+30], fill=255), accent, blur=26, alpha=220)
+                img.alpha_composite(g)
+        elif name == "scene_brine":
+            d.ellipse([W*0.16, H*0.60, W*0.84, H*0.96], fill=(20, 60, 80, 235))
+            d.ellipse([W*0.19, H*0.62, W*0.81, H*0.94], outline=(170, 230, 240, 200), width=7)
+            for i in range(9):                        # shimmering shore
+                yy = H*0.60 + i*7
+                d.arc([W*0.16, yy, W*0.84, yy + H*0.34], 0, 180, fill=(150, 220, 230, 60), width=3)
+        else:  # scene_trench
+            d.polygon([(0, H), (W*0.34, H*0.30), (W*0.42, H)], fill=(6, 12, 26, 255))
+            d.polygon([(W, H), (W*0.68, H*0.24), (W*0.58, H)], fill=(5, 10, 22, 255))
+            d.line([(W*0.42, H), (W*0.5, H*0.55), (W*0.58, H)], fill=(30, 50, 90, 150), width=5)
+
+        for _ in range(220):                          # marine snow over everything
+            x = _r.randint(0, W); y = _r.randint(0, H); r = _r.randint(1, 3)
+            d.ellipse([x-r, y-r, x+r, y+r], fill=(225, 238, 248, _r.randint(15, 60)))
+        img.convert("RGB").save(os.path.join(OUT, name + ".png"))
+        print("  ", name)
+
+
+# ============================================================ VESSELS
+
+def gen_vessels():
+    W, H = 900, 560
+    specs = {
+        "vessel_mask":        ((150, 210, 240), (60, 120, 170)),
+        "vessel_scuba":       ((120, 200, 205), (40, 105, 120)),
+        "vessel_bathysphere": ((225, 195, 130), (120, 90, 45)),
+        "vessel_submersible": ((175, 165, 235), (80, 70, 140)),
+        "vessel_fullocean":   ((240, 150, 130), (135, 60, 55)),
+    }
+    for name, (top, bot) in specs.items():
+        if not want(name):
+            continue
+        c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        cx, cy = W * 0.5, H * 0.5
+        d = ImageDraw.Draw(c)
+
+        if name == "vessel_mask":
+            m = poly_mask_at(c, [(cx-150, cy-90), (cx+150, cy-90), (cx+130, cy+70), (cx-130, cy+70)], r=34)
+            c.alpha_composite(clip_grad_size(m, top, bot, c.size))
+            d.rounded_rectangle([cx-120, cy-64, cx+120, cy+34], radius=26, fill=(210, 240, 255, 130))
+            d.line([(cx-150, cy-60), (cx-250, cy-40)], fill=rgb(bot) + (255,), width=12)
+            d.line([(cx+150, cy-60), (cx+250, cy-40)], fill=rgb(bot) + (255,), width=12)
+        elif name == "vessel_scuba":
+            for dx in (-46, 46):                      # twin tanks
+                d.rounded_rectangle([cx+dx-40, cy-150, cx+dx+40, cy+150], radius=40,
+                                    fill=rgb(top) + (255,))
+                d.rounded_rectangle([cx+dx-40, cy+10, cx+dx+40, cy+150], radius=40,
+                                    fill=rgb(bot) + (255,))
+            d.rounded_rectangle([cx-110, cy-176, cx+110, cy-140], radius=16, fill=rgb(bot) + (255,))
+            d.arc([cx-150, cy-200, cx+150, cy-80], 200, 340, fill=rgb(bot) + (255,), width=12)
+        elif name == "vessel_bathysphere":
+            mask = ellipse_mask_at(c, cx, cy, 165, 165)
+            c.alpha_composite(clip_grad_size(mask, top, bot, c.size))
+            for i in range(3):                        # portholes
+                d.ellipse([cx-108+i*88, cy-34, cx-40+i*88, cy+34], fill=(20, 40, 60, 255))
+                d.ellipse([cx-100+i*88, cy-26, cx-48+i*88, cy+26], fill=(150, 220, 245, 220))
+            d.line([(cx, cy-165), (cx, cy-260)], fill=(200, 205, 215, 255), width=10)
+        elif name == "vessel_submersible":
+            mask = ellipse_mask_at(c, cx, cy, 230, 110)
+            c.alpha_composite(clip_grad_size(mask, top, bot, c.size))
+            d.ellipse([cx+90, cy-70, cx+215, cy+55], fill=(150, 225, 250, 210))   # bubble cockpit
+            d.rounded_rectangle([cx-235, cy-40, cx-150, cy+40], radius=18, fill=rgb(bot) + (255,))
+            for s in (-1, 1):                          # manipulator arms
+                d.line([(cx+120, cy+70), (cx+210, cy+s*30+110)], fill=rgb(bot) + (255,), width=13)
+            d.ellipse([cx+150, cy+92, cx+196, cy+138], fill=(255, 245, 200, 255))  # lamp
+        else:  # vessel_fullocean
+            mask = ellipse_mask_at(c, cx, cy, 210, 130)
+            c.alpha_composite(clip_grad_size(mask, top, bot, c.size))
+            d.ellipse([cx-70, cy-72, cx+70, cy+68], fill=(30, 45, 65, 255))
+            d.ellipse([cx-56, cy-58, cx+56, cy+54], fill=(160, 230, 250, 225))
+            d.rounded_rectangle([cx-215, cy+60, cx+215, cy+112], radius=24, fill=rgb(bot) + (255,))
+            for dx in (-130, 0, 130):
+                g = soft_glow(c.size, lambda dd, dx=dx: dd.ellipse(
+                    [cx+dx-26, cy+118, cx+dx+26, cy+170], fill=255), (255, 240, 190), blur=20, alpha=230)
+                c.alpha_composite(g)
+        c.resize((int(W * 0.8), int(H * 0.8)), Image.LANCZOS).save(os.path.join(OUT, name + ".png"))
+        print("  ", name)
+
+
+def poly_mask_at(canvas, pts, r=0):
+    m = Image.new("L", canvas.size, 0)
+    ImageDraw.Draw(m).polygon(pts, fill=255)
+    return m
+
+
+def ellipse_mask_at(canvas, cx, cy, rx, ry):
+    m = Image.new("L", canvas.size, 0)
+    ImageDraw.Draw(m).ellipse([cx-rx, cy-ry, cx+rx, cy+ry], fill=255)
+    return m
+
+
+def clip_grad_size(mask, top, bot, size):
+    g = vgrad(size[0], size[1], top, bot).convert("RGBA")
+    g.putalpha(mask)
+    return g
+
+
 # ============================================================ APP ICON
 
 def gen_icon():
@@ -1282,6 +1558,8 @@ if __name__ == "__main__":
     print("Deep Blue art:")
     gen_backdrops()
     gen_banners()
+    gen_scenes()
+    gen_vessels()
     gen_creatures()
     gen_portraits()
     gen_icon()
