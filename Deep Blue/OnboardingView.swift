@@ -14,7 +14,7 @@ struct OnboardingView: View {
         Page(title: "Pilot Your Craft",
              body: "Begin a descent and your vessel sinks for you. Below 1,000 m only your lamp is left, and creatures drift into the beam out of the dark."),
         Page(title: "Earn the Depths",
-             body: "Identify 50 real animals at their true depths, complete a new expedition each day, and rise through eight diver ranks — each one unlocking a craft that reaches further down."),
+             body: "Identify 50 real animals at their true depths, complete a new expedition each day, and rise through eight diver ranks, unlocking craft that reach further down as you climb."),
     ]
 
     var body: some View {

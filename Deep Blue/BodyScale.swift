@@ -12,10 +12,10 @@ enum BodyScale {
     }
 
     /// Force of the water on a whole body at depth, in tonnes.
-    /// Gauge pressure ≈ 1 atm per 10 m; 1 atm ≈ 10.1325 tonnes per square metre.
+    /// Gauge pressure ≈ 1 atm per 10 m; 1 atm = 101,325 Pa ÷ 9.80665 m/s² ≈ 10.33 tonnes per square metre.
     static func tonnesOnBody(depth: Int, heightCM: Double, weightKG: Double) -> Double {
         let gaugeAtm = Double(max(0, depth)) / 10.0
-        return gaugeAtm * 10.1325 * surfaceArea(heightCM: heightCM, weightKG: weightKG)
+        return gaugeAtm * 10.33 * surfaceArea(heightCM: heightCM, weightKG: weightKG)
     }
 
     /// A friendly, bodily sentence about the pressure at this depth.
@@ -35,7 +35,6 @@ enum BodyScale {
     /// How many times longer the creature is than the person.
     static func sizeRatio(creature: Creature, heightCM: Double) -> Double {
         let h = heightCM > 0 ? heightCM / 100.0 : 1.7
-        guard h > 0 else { return 1 }
         return creature.lengthMeters / h
     }
 

@@ -1,5 +1,3 @@
-import SwiftUI
-
 // Diver ranks. XP is earned by exploring; each rank is a title, and some
 // ranks hand over the keys to a deeper-diving craft.
 
@@ -14,7 +12,6 @@ enum XPAward {
     static let creature = 5      // discovering a creature
     static let depthStep = 3     // per 500 m of new personal-best depth
     static let expedition = 15   // completing the daily expedition
-    static let quiz = 2          // a correct quiz answer
     static let zone = 10         // entering a zone for the first time
 }
 

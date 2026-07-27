@@ -195,8 +195,12 @@ struct DiveView: View {
 
     private func creatureMarkers(width: CGFloat, center: Double) -> some View {
         let lo = center - 2200, hi = center + 2200
-        let laneA = width * 0.565
-        let laneB = width * 0.755
+        // Lane centres are spaced wider than the marker width plus the full
+        // ±9pt swim offset on both markers, so the two lanes cannot overlap
+        // even when both drift toward each other at once.
+        let laneA = width * 0.58
+        let laneB = width * 0.88
+        let laneWidth = width * 0.22
         return ForEach(Ocean.byDepth.filter { Double($0.appear) >= lo && Double($0.appear) <= hi }) { c in
             let idx = Ocean.byDepth.firstIndex(where: { $0.id == c.id }) ?? 0
             let pinged = sonarActive
@@ -209,7 +213,7 @@ struct DiveView: View {
                                bubbles: store.bubblesOn) { tap(c) }
             }
             .swimming(seed: c.id.hashValue, enabled: store.bubblesOn)
-            .frame(width: width * 0.30)
+            .frame(width: laneWidth)
             .position(x: idx.isMultiple(of: 2) ? laneA : laneB, y: depthY(c.appear))
         }
     }

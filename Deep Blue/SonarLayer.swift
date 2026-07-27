@@ -6,7 +6,10 @@ import SwiftUI
 struct SonarRings: View {
     @Binding var active: Bool
     var color: Color = Sea.aqua
-    @State private var wave: CGFloat = 0
+    // Starts at 1 so resting opacity (1 - wave) is 0 — nothing renders until a
+    // ping resets it to 0 and animates it back up. Otherwise this view draws a
+    // stray ring dead-centre on screen at rest.
+    @State private var wave: CGFloat = 1
 
     var body: some View {
         ZStack {

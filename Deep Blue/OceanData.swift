@@ -373,7 +373,7 @@ enum Ocean {
                  facts: [
                     "A glowing lure on a 'fishing rod' draws prey straight to its needle teeth.",
                     "The light comes from glowing bacteria living inside the lure.",
-                    "Tiny males fuse to the much larger female for life, sharing her blood."
+                    "Tiny males bite on to a female to mate, then let go and swim off again — unlike some anglerfish relatives, they don't fuse to her for life."
                  ], glows: true, accent: Sea.glow),
         Creature(id: "fangtooth", name: "Common Fangtooth", sci: "Anoplogaster cornuta",
                  zone: 2, appear: 2000, rangeTop: 200, rangeBottom: 5000,
@@ -410,7 +410,7 @@ enum Ocean {
 
         // ---------------- Abyssal ----------------
         Creature(id: "yeti_crab", name: "Yeti Crab", sci: "Kiwa hirsuta",
-                 zone: 3, appear: 2400, rangeTop: 2200, rangeBottom: 2600,
+                 zone: 2, appear: 2400, rangeTop: 2200, rangeBottom: 2600,
                  size: "About 15 cm", lengthMeters: 0.15, diet: "Bacteria it farms on its arms",
                  facts: [
                     "Its hairy claws are coated with bacteria, which it grows and then eats like a garden.",
@@ -418,7 +418,7 @@ enum Ocean {
                     "First discovered in 2005, it was so unusual it needed a brand-new family name."
                  ], glows: false, accent: Sea.gold),
         Creature(id: "tube_worm", name: "Giant Tube Worm", sci: "Riftia pachyptila",
-                 zone: 3, appear: 2500, rangeTop: 1500, rangeBottom: 3300,
+                 zone: 2, appear: 2500, rangeTop: 1500, rangeBottom: 3300,
                  size: "Up to 2.4 m", lengthMeters: 2.4, diet: "Fed by chemical-eating bacteria",
                  facts: [
                     "It has no mouth or gut — bacteria inside its body make food from vent chemicals.",
@@ -426,7 +426,7 @@ enum Ocean {
                     "Colonies bloom at vents in water that would be scalding were it not so deep."
                  ], glows: false, accent: Sea.coral),
         Creature(id: "atolla_jelly", name: "Atolla Jellyfish", sci: "Atolla wyvillei",
-                 zone: 3, appear: 3400, rangeTop: 1000, rangeBottom: 5000,
+                 zone: 2, appear: 3400, rangeTop: 1000, rangeBottom: 5000,
                  size: "Bell up to 15 cm", lengthMeters: 0.15, diet: "Plankton, small prey",
                  facts: [
                     "Attacked, it flashes a spinning ring of blue light — a living burglar alarm.",
@@ -548,8 +548,6 @@ enum Ocean {
               blurb: "Steep walls funnel sinking food down into the deepest places on Earth, where scavengers gather under crushing pressure.",
               accent: Sea.violet),
     ]
-
-    static func biome(_ id: String) -> Biome? { biomes.first { $0.id == id } }
 
     // MARK: - Awards
 

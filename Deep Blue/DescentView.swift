@@ -15,14 +15,28 @@ struct DescentView: View {
     @State private var showPicker = false
     @State private var burst = false
     @State private var lastTick: Date = Date()
+    @State private var lastRecordedDepth: Double = 0
 
     private var vessel: Vessel { store.vessel }
     private var limit: Double { Double(vessel.limit) }
     private var darkness: Double { lampDarkness(atDepth: depth) }
 
+    /// How far from the current depth a creature may be to appear in the beam.
+    private let nearbyWindow: Double = 90
+    /// At most this many creatures render at once, closest to depth first —
+    /// otherwise dense zones (e.g. the 13 Sunlight-zone creatures) pile up.
+    private let nearbyCap = 6
+
     /// Creatures whose home depth is close enough to be in view right now.
     private var nearby: [Creature] {
-        Ocean.creatures.filter { abs(Double($0.appear) - depth) < 190 }
+        let inWindow = Ocean.creatures.filter { abs(Double($0.appear) - depth) < nearbyWindow }
+        let closestIDs = Set(
+            inWindow
+                .sorted { abs(Double($0.appear) - depth) < abs(Double($1.appear) - depth) }
+                .prefix(nearbyCap)
+                .map { $0.id }
+        )
+        return inWindow.filter { closestIDs.contains($0.id) }.sorted { $0.appear < $1.appear }
     }
 
     var body: some View {
@@ -50,7 +64,7 @@ struct DescentView: View {
             .padding(.bottom, 22)
             .frame(maxWidth: Adaptive.contentWidth)
         }
-        .onAppear { lastTick = Date(); depth = 0 }
+        .onAppear { lastTick = Date(); depth = 0; lastRecordedDepth = 0 }
         .background(tick)
         .sheet(item: $selected) { c in
             CreatureDetailView(creature: c).environmentObject(store)
@@ -74,12 +88,21 @@ struct DescentView: View {
                     let next = depth + vessel.sinkSpeed * speed * dt
                     if next >= limit {
                         depth = limit
+                        lastRecordedDepth = limit
                         atLimit = true
                         store.recordDepth(Int(limit))
                         if store.hapticsOn { Haptics.light() }
                     } else {
                         depth = next
-                        if Int(depth) % 100 == 0 { store.recordDepth(Int(depth)) }
+                        // Record on a 100 m crossing rather than an exact multiple —
+                        // at speed the frame-to-frame depth delta usually skips right
+                        // over any single integer value, so an exact-multiple test
+                        // would miss most crossings and still write to disk from a
+                        // 60 Hz tick when it did land.
+                        if Int(depth) / 100 != Int(lastRecordedDepth) / 100 {
+                            lastRecordedDepth = depth
+                            store.recordDepth(Int(depth))
+                        }
                     }
                 }
             }
@@ -93,8 +116,8 @@ struct DescentView: View {
         GeometryReader { geo in
             let w = geo.size.width, h = geo.size.height
             ForEach(Array(nearby.enumerated()), id: \.element.id) { idx, c in
-                let delta = Double(c.appear) - depth              // -190...190
-                let y = h * 0.5 + CGFloat(delta / 190.0) * h * 0.42
+                let delta = Double(c.appear) - depth              // -nearbyWindow...nearbyWindow
+                let y = h * 0.5 + CGFloat(delta / nearbyWindow) * h * 0.42
                 let x = idx.isMultiple(of: 2) ? w * 0.32 : w * 0.68
                 let found = store.isDiscovered(c.id)
                 Button {
@@ -122,7 +145,7 @@ struct DescentView: View {
                 .buttonStyle(PressStyle())
                 .swimming(seed: c.id.hashValue, enabled: store.bubblesOn)
                 .position(x: x, y: y)
-                .opacity(abs(delta) > 170 ? 0 : 1)
+                .opacity(abs(delta) > nearbyWindow - 20 ? 0 : 1)
             }
             DiscoveryBurst(color: Sea.glow, trigger: $burst)
                 .frame(width: 260, height: 260)

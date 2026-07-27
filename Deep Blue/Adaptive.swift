@@ -7,10 +7,6 @@ enum Adaptive {
     /// Widest a column of content should ever get.
     static let contentWidth: CGFloat = 700
 
-    static var isPad: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad
-    }
-
     /// Grid column count for the current size class.
     static func columns(_ compact: Int, _ regular: Int, isRegular: Bool) -> Int {
         isRegular ? regular : compact

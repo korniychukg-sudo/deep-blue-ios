@@ -27,7 +27,7 @@ enum Vessels {
                accent: Sea.aqua, art: "vessel_mask"),
         Vessel(id: "scuba", name: "Scuba Rig", limit: 200, sinkSpeed: 20,
                lampRadius: 300, unlockRank: 2,
-               note: "Compressed air opens the whole sunlit zone, down to where the light gives out.",
+               note: "Compressed air buys far more time underwater than a held breath — real recreational scuba on air rarely passes about 40 m.",
                accent: Sea.teal, art: "vessel_scuba"),
         Vessel(id: "bathysphere", name: "Bathysphere", limit: 1_000, sinkSpeed: 35,
                lampRadius: 230, unlockRank: 3,

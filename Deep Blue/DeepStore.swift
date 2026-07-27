@@ -26,6 +26,10 @@ final class DeepStore: ObservableObject {
 
     private let key = "deepblue.state.v1"
 
+    /// True while `load()` is populating state, so the `didSet { save() }`
+    /// observers don't write partial state back to disk mid-load.
+    private var isLoading = false
+
     init() { load() }
 
     // MARK: - Discovery
@@ -116,12 +120,6 @@ final class DeepStore: ObservableObject {
     var nextRank: DiverRank? { Ranks.next(afterXP: xp) }
     var rankProgress: Double { Ranks.progress(xp: xp) }
 
-    func addXP(_ n: Int) {
-        guard n > 0 else { return }
-        xp += n
-        save()
-    }
-
     // MARK: - Vessel
 
     var vessel: Vessel { Vessels.byID(currentVesselID) }
@@ -133,11 +131,6 @@ final class DeepStore: ObservableObject {
         guard isVesselUnlocked(v) else { return }
         currentVesselID = v.id
         save()
-    }
-
-    /// The deepest-reaching craft the diver has earned.
-    var bestVessel: Vessel {
-        Ranks.unlockedVessels(xp: xp).max(by: { $0.limit < $1.limit }) ?? Vessels.all[0]
     }
 
     // MARK: - Zones
@@ -203,7 +196,7 @@ final class DeepStore: ObservableObject {
         let met: Bool
         switch todayExpedition.kind {
         case .reachDepth(let d):            met = deepestReached >= d
-        case .visitZone(let z):             met = zonesVisited.contains(z)
+        case .visitZone(let z):             met = zonesVisited.contains(z) || deepestReached >= Ocean.zone(z).top
         case .findAny(let n):               met = discoveredCount >= n
         case .findBioluminescent(let n):    met = bioDiscoveredCount >= n
         case .findInZone(let z, let n):     met = discoveredIn(z) >= n
@@ -238,6 +231,7 @@ final class DeepStore: ObservableObject {
     }
 
     private func save() {
+        guard !isLoading else { return }
         let p = Persist(discovered: Array(discovered), deepest: deepestReached,
                         onboarding: onboardingSeen, bubbles: bubblesOn,
                         haptics: hapticsOn, latin: showLatin,
@@ -251,22 +245,37 @@ final class DeepStore: ObservableObject {
     }
 
     private func load() {
-        guard let data = UserDefaults.standard.data(forKey: key),
-              let p = try? JSONDecoder().decode(Persist.self, from: data) else { return }
-        discovered = Set(p.discovered)
-        deepestReached = p.deepest
-        onboardingSeen = p.onboarding
-        bubblesOn = p.bubbles
-        hapticsOn = p.haptics
-        showLatin = p.latin
-        xp = p.xp ?? 0
-        currentVesselID = p.vessel ?? Vessels.defaultID
-        zonesVisited = Set(p.zones ?? [])
-        expeditionDoneDay = p.expDoneDay ?? -1
-        expeditionHistory = p.expHistory ?? []
-        profileHeightCM = p.heightCM ?? 0
-        profileWeightKG = p.weightKG ?? 0
-        metric = p.metric ?? true
+        isLoading = true
+        defer { isLoading = false }
+        if let data = UserDefaults.standard.data(forKey: key),
+           let p = try? JSONDecoder().decode(Persist.self, from: data) {
+            discovered = Set(p.discovered)
+            deepestReached = p.deepest
+            onboardingSeen = p.onboarding
+            bubblesOn = p.bubbles
+            hapticsOn = p.haptics
+            showLatin = p.latin
+            xp = p.xp ?? 0
+            currentVesselID = p.vessel ?? Vessels.defaultID
+            zonesVisited = Set(p.zones ?? [])
+            expeditionDoneDay = p.expDoneDay ?? -1
+            expeditionHistory = p.expHistory ?? []
+            profileHeightCM = p.heightCM ?? 0
+            profileWeightKG = p.weightKG ?? 0
+            metric = p.metric ?? true
+        }
+
+        // Backfill zones for saves made before zone tracking existed (or a
+        // v1 save with no `zones` at all, or no save at all): any zone whose
+        // top is at or below the deepest dive already made must have been
+        // passed through. Zone 0 always qualifies (top == 0), which also
+        // covers brand-new installs. This only seeds the set — it awards no
+        // retroactive XP — so existing users don't suddenly gain XP on
+        // upgrade, but "Every Layer" and the Trench Run expedition become
+        // reachable again.
+        for z in Ocean.zones where z.top <= deepestReached {
+            zonesVisited.insert(z.id)
+        }
     }
 }
 

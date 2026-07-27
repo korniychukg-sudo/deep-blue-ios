@@ -222,7 +222,10 @@ struct ParallaxDrift: View {
 struct DiscoveryBurst: View {
     let color: Color
     @Binding var trigger: Bool
-    @State private var wave: CGFloat = 0
+    // Starts at 1 so resting opacity (1 - wave) is 0 — nothing renders until a
+    // discovery resets it to 0 and animates it back up. Otherwise this view
+    // draws a stray ring dead-centre on screen at rest.
+    @State private var wave: CGFloat = 1
     @State private var flash: Double = 0
 
     var body: some View {
