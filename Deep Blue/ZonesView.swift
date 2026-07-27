@@ -31,6 +31,12 @@ struct ZonesView: View {
                                 accent: Sea.gold)
                     }.buttonStyle(PressStyle())
 
+                    NavigationLink(destination: BiomesView()) {
+                        linkRow(title: "Places in the Deep",
+                                subtitle: "\(Ocean.biomes.count) worlds within the ocean",
+                                accent: Sea.coral)
+                    }.buttonStyle(PressStyle())
+
                     NavigationLink(destination: GlossaryView()) {
                         linkRow(title: "Ocean Glossary",
                                 subtitle: "\(Ocean.glossary.count) terms of the deep",
@@ -298,6 +304,61 @@ struct GlossaryView: View {
             }
         }
         .navigationTitle("Ocean Glossary")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - Biomes screen
+
+struct BiomesView: View {
+    var body: some View {
+        ZStack {
+            OceanBackdrop(colors: [Sea.deep, Sea.abyss, Sea.trench])
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 14) {
+                    Text("The ocean is not one place. These are worlds inside it.")
+                        .font(.deepBody(13)).foregroundColor(Sea.inkSoft)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 20).padding(.top, 8)
+
+                    ForEach(Ocean.biomes) { b in
+                        VStack(alignment: .leading, spacing: 0) {
+                            ZStack(alignment: .bottomLeading) {
+                                ArtImage(name: b.art, contentMode: .fill, fallback: Sea.panel)
+                                    .frame(height: 170)
+                                    .frame(maxWidth: .infinity)
+                                    .clipped()
+                                LinearGradient(colors: [.clear, Sea.trench.opacity(0.85)],
+                                               startPoint: .center, endPoint: .bottom)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(b.name).font(.deepTitle(20)).foregroundColor(.white)
+                                    Pill(text: "≈ \(b.depth.formattedDepth) m", color: b.accent)
+                                }
+                                .padding(14)
+                            }
+                            .frame(height: 170)
+
+                            Text(b.blurb)
+                                .font(.deepBody(13)).foregroundColor(Sea.inkSoft)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .lineSpacing(2)
+                                .padding(14)
+                        }
+                        .background(
+                            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                .fill(Sea.card.opacity(0.7))
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .stroke(Sea.stroke.opacity(0.3), lineWidth: 1))
+                    }
+                    Color.clear.frame(height: 90)
+                }
+                .adaptiveColumn()
+                .padding(.horizontal, 16)
+            }
+        }
+        .navigationTitle("Places in the Deep")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
