@@ -195,12 +195,12 @@ struct DiveView: View {
 
     private func creatureMarkers(width: CGFloat, center: Double) -> some View {
         let lo = center - 2200, hi = center + 2200
-        // Lane centres are spaced wider than the marker width plus the full
-        // ±9pt swim offset on both markers, so the two lanes cannot overlap
-        // even when both drift toward each other at once.
-        let laneA = width * 0.58
-        let laneB = width * 0.88
-        let laneWidth = width * 0.22
+        // Lane centres keep every marker (plus the full ±9pt swim drift) clear
+        // of both the leading landmark rail (~0.40w) and the trailing JumpRail
+        // (~rightmost 8% + 6pt padding), so nothing ever slides underneath them.
+        let laneA = width * 0.54
+        let laneB = width * 0.76
+        let laneWidth = width * 0.19
         return ForEach(Ocean.byDepth.filter { Double($0.appear) >= lo && Double($0.appear) <= hi }) { c in
             let idx = Ocean.byDepth.firstIndex(where: { $0.id == c.id }) ?? 0
             let pinged = sonarActive
@@ -210,7 +210,8 @@ struct DiveView: View {
                 if pinged { SonarHighlight(color: Sea.aqua) }
                 CreatureMarker(creature: c,
                                discovered: store.isDiscovered(c.id),
-                               bubbles: store.bubblesOn) { tap(c) }
+                               bubbles: store.bubblesOn,
+                               maxLabelWidth: laneWidth) { tap(c) }
             }
             .swimming(seed: c.id.hashValue, enabled: store.bubblesOn)
             .frame(width: laneWidth)
@@ -351,6 +352,7 @@ private struct CreatureMarker: View {
     let creature: Creature
     let discovered: Bool
     let bubbles: Bool
+    var maxLabelWidth: CGFloat
     let action: () -> Void
 
     var body: some View {
@@ -374,10 +376,13 @@ private struct CreatureMarker: View {
                         .font(.deepBody(11.5, .bold)).foregroundColor(Sea.ink)
                         .lineLimit(1).minimumScaleFactor(0.65)
                         .padding(.horizontal, 9).padding(.vertical, 3)
+                        .frame(maxWidth: maxLabelWidth)
                         .background(Capsule().fill(Sea.trench.opacity(0.6)))
                 } else {
                     Text("Tap to identify")
                         .font(.deepBody(10, .semibold)).foregroundColor(Sea.inkFaint)
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(maxWidth: maxLabelWidth)
                 }
             }
         }
