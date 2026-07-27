@@ -35,7 +35,7 @@ enum Vessels {
                accent: Sea.gold, art: "vessel_bathysphere"),
         Vessel(id: "submersible", name: "Deep Submersible", limit: 4_500, sinkSpeed: 60,
                lampRadius: 180, unlockRank: 5,
-               note: "An Alvin-class craft; the real one has carried scientists since 1964 and reaches 4,500 m.",
+               note: "An Alvin-class research craft; the real Alvin has carried scientists into the deep since 1964.",
                accent: Sea.violet, art: "vessel_submersible"),
         Vessel(id: "fullocean", name: "Full-Ocean Sub", limit: 11_000, sinkSpeed: 90,
                lampRadius: 150, unlockRank: 7,
