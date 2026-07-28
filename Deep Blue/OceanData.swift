@@ -266,7 +266,7 @@ enum Ocean {
                     "It floats by adjusting gas in the sealed chambers behind it.",
                     "Around ninety small tentacles feel for food in the dark."
                  ],
-                 conservation: .dataDeficient,
+                 conservation: .vulnerable,
                  whyItMatters: "A lineage almost unchanged for hundreds of millions of years, now heavily collected for its shell.",
                  glows: false, accent: Sea.gold),
         Creature(id: "lanternfish", name: "Lanternfish", sci: "Myctophidae",
