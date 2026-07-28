@@ -27,7 +27,7 @@ struct DepthZone: Identifiable {
 // MARK: - Conservation status
 
 enum ConservationStatus: String {
-    case leastConcern, nearThreatened, vulnerable, endangered, dataDeficient
+    case leastConcern, nearThreatened, vulnerable, endangered, criticallyEndangered, dataDeficient
 
     var label: String {
         switch self {
@@ -35,6 +35,7 @@ enum ConservationStatus: String {
         case .nearThreatened:  return "Near Threatened"
         case .vulnerable:      return "Vulnerable"
         case .endangered:      return "Endangered"
+        case .criticallyEndangered: return "Critically Endangered"
         case .dataDeficient:   return "Data Deficient"
         }
     }
@@ -45,6 +46,7 @@ enum ConservationStatus: String {
         case .nearThreatened:  return Sea.teal
         case .vulnerable:      return Sea.gold
         case .endangered:      return Sea.coral
+        case .criticallyEndangered: return Color(red: 0.93, green: 0.29, blue: 0.28)
         case .dataDeficient:   return Sea.inkFaint
         }
     }
@@ -56,6 +58,7 @@ enum ConservationStatus: String {
         case .nearThreatened:  return "Close to qualifying as threatened."
         case .vulnerable:      return "Facing a high risk in the wild."
         case .endangered:      return "Facing a very high risk in the wild."
+        case .criticallyEndangered: return "Facing an extremely high risk of extinction in the wild."
         case .dataDeficient:   return "Too little is known to judge its status — common for deep-sea life."
         }
     }

@@ -176,7 +176,7 @@ enum Ocean {
                     "Eyes at each end of the 'hammer' give it superb all-round vision.",
                     "It pins stingrays to the bottom with the flat of its head."
                  ],
-                 conservation: .endangered,
+                 conservation: .criticallyEndangered,
                  whyItMatters: "A reef and coastal predator, and among the sharks most heavily taken for the fin trade.",
                  glows: false, accent: Sea.aqua),
         Creature(id: "great_white", name: "Great White Shark", sci: "Carcharodon carcharias",
@@ -354,7 +354,7 @@ enum Ocean {
                     "Long ago its washed-up bodies inspired legends of the sea monster 'kraken'.",
                     "It was never filmed alive in the deep until 2012, so rare are the sightings."
                  ],
-                 conservation: .dataDeficient,
+                 conservation: .leastConcern,
                  whyItMatters: "A major prey item for sperm whales — most of what we know comes from beaks found in whale stomachs.",
                  glows: false, accent: Sea.coral),
         Creature(id: "coelacanth", name: "Coelacanth", sci: "Latimeria chalumnae",
@@ -365,7 +365,7 @@ enum Ocean {
                     "Its fleshy, limb-like fins hint at how animals first walked onto land.",
                     "It rests in caves by day and drifts out to hunt at night."
                  ],
-                 conservation: .endangered,
+                 conservation: .criticallyEndangered,
                  whyItMatters: "A fish thought extinct for 65 million years, and one of our closest living links to the animals that walked onto land.",
                  glows: false, accent: Sea.kelp),
         Creature(id: "vampire_squid", name: "Vampire Squid", sci: "Vampyroteuthis infernalis",
@@ -806,7 +806,7 @@ enum Ocean {
               detail: "Read all \(Guides.count) guides.",
               accent: Sea.gold,
               requirement: { $0.guidesRead.count >= Guides.count },
-              progress: { min(1, Double($0.guidesRead.count) / Double(Guides.count)) }),
+              progress: { min(1, Double($0.guidesRead.count) / Double(max(1, Guides.count))) }),
         Award(id: "quiz_first", title: "Quick Study",
               detail: "Finish a quiz round.",
               accent: Sea.violet,
