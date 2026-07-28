@@ -20,6 +20,12 @@ final class DeepStore: ObservableObject {
     @Published private(set) var expeditionDoneDay: Int = -1
     @Published private(set) var expeditionHistory: [Int] = []
 
+    // v2.1 — learning state
+    @Published private(set) var guidesRead: Set<String> = []
+    @Published private(set) var termsOpened: Set<String> = []
+    @Published private(set) var quizBest: Int = 0
+    @Published private(set) var quizRounds: Int = 0
+
     @Published var profileHeightCM: Double = 0 { didSet { save() } }
     @Published var profileWeightKG: Double = 0 { didSet { save() } }
     @Published var metric: Bool = true { didSet { save() } }
@@ -111,6 +117,10 @@ final class DeepStore: ObservableObject {
         zonesVisited.removeAll()
         expeditionDoneDay = -1
         expeditionHistory.removeAll()
+        guidesRead.removeAll()
+        termsOpened.removeAll()
+        quizBest = 0
+        quizRounds = 0
         save()
     }
 
@@ -210,6 +220,39 @@ final class DeepStore: ObservableObject {
         save()
     }
 
+    // MARK: - Learning
+
+    var guidesReadCount: Int { guidesRead.count }
+
+    var guidesProgress: Double {
+        Guides.count == 0 ? 0 : Double(guidesRead.count) / Double(Guides.count)
+    }
+
+    func isGuideRead(_ id: String) -> Bool { guidesRead.contains(id) }
+
+    /// Marks a guide read. XP is awarded only the first time.
+    func markGuideRead(_ id: String) {
+        guard !guidesRead.contains(id) else { return }
+        guidesRead.insert(id)
+        xp += XPAward.guide
+        save()
+    }
+
+    func markTermOpened(_ term: String) {
+        guard !termsOpened.contains(term) else { return }
+        termsOpened.insert(term)
+        save()
+    }
+
+    /// Records a finished quiz round of 10 questions.
+    func recordQuiz(score: Int) {
+        quizRounds += 1
+        if score > quizBest { quizBest = score }
+        xp += score * XPAward.quiz
+        if hapticsOn { Haptics.success() }
+        save()
+    }
+
     // MARK: - Persistence
 
     private struct Persist: Codable {
@@ -228,6 +271,11 @@ final class DeepStore: ObservableObject {
         var heightCM: Double?
         var weightKG: Double?
         var metric: Bool?
+        // v2.1 — all optional so v1 and v2 saves still decode
+        var guides: [String]?
+        var terms: [String]?
+        var quizBest: Int?
+        var quizRounds: Int?
     }
 
     private func save() {
@@ -238,7 +286,9 @@ final class DeepStore: ObservableObject {
                         xp: xp, vessel: currentVesselID, zones: Array(zonesVisited),
                         expDoneDay: expeditionDoneDay, expHistory: expeditionHistory,
                         heightCM: profileHeightCM, weightKG: profileWeightKG,
-                        metric: metric)
+                        metric: metric,
+                        guides: Array(guidesRead), terms: Array(termsOpened),
+                        quizBest: quizBest, quizRounds: quizRounds)
         if let data = try? JSONEncoder().encode(p) {
             UserDefaults.standard.set(data, forKey: key)
         }
@@ -260,6 +310,10 @@ final class DeepStore: ObservableObject {
             zonesVisited = Set(p.zones ?? [])
             expeditionDoneDay = p.expDoneDay ?? -1
             expeditionHistory = p.expHistory ?? []
+            guidesRead = Set(p.guides ?? [])
+            termsOpened = Set(p.terms ?? [])
+            quizBest = p.quizBest ?? 0
+            quizRounds = p.quizRounds ?? 0
             profileHeightCM = p.heightCM ?? 0
             profileWeightKG = p.weightKG ?? 0
             metric = p.metric ?? true
