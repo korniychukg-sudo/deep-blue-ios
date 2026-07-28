@@ -1571,12 +1571,48 @@ def gen_guides():
                 yy = cy - 80 + k * 20
                 d.line([(cx+200, yy), (W*0.80-46, cy)], fill=accent + (60,), width=2)
             d.text((W*0.05, H*0.06), "", fill=accent + (255,))
-            for i, lab_x in enumerate((W*0.06, W*0.06)):                            # spring/neap strip
-                yy = H*0.80 + i*0
-                d.rectangle([W*0.05, H*0.83, W*0.44, H*0.90], outline=accent + (170,), width=3)
-                d.rectangle([W*0.05, H*0.83, W*0.36, H*0.90], fill=accent + (120,))
-                d.rectangle([W*0.50, H*0.83, W*0.89, H*0.90], outline=(160,200,240,170), width=3)
-                d.rectangle([W*0.50, H*0.83, W*0.63, H*0.90], fill=(160,200,240,120))
+
+            # spring vs. neap alignment schematics — two small footnote diagrams
+            # along the bottom, well clear of the main Earth/Moon illustration
+            # above (which bottoms out around H*0.75). Same three bodies as the
+            # main scene, tiny: Sun, Earth (with axis-aligned tidal bulges), Moon.
+            sun_col, moon_col = accent, (235, 232, 220)      # match main Moon
+            earth_col, bulge_col = (18, 52, 92), (30, 90, 140)  # match main Earth
+
+            def mini_sun(pt, r=8):
+                x, y = pt
+                img.alpha_composite(soft_glow((W, H),
+                    lambda dd, x=x, y=y, r=r: dd.ellipse([x-r*2, y-r*2, x+r*2, y+r*2], fill=255),
+                    sun_col, blur=10, alpha=150))
+                d.ellipse([x-r, y-r, x+r, y+r], fill=sun_col + (255,))
+
+            def mini_moon(pt, r=6):
+                x, y = pt
+                d.ellipse([x-r, y-r, x+r, y+r], fill=moon_col + (255,))
+
+            def mini_earth(pt, bulge_rx, bulge_ry, r=9):
+                x, y = pt
+                d.ellipse([x-bulge_rx, y-bulge_ry, x+bulge_rx, y+bulge_ry], fill=bulge_col + (235,))
+                d.ellipse([x-r, y-r, x+r, y+r], fill=earth_col + (255,))
+
+            y0 = H*0.90
+            # spring tide (left): Sun, Earth and Moon roughly in line -> pronounced,
+            # elongated tidal bulges along that same line.
+            sun_l, earth_l, moon_l = (W*0.07, y0), (W*0.20, y0), (W*0.335, y0)
+            d.line([sun_l, moon_l], fill=accent + (90,), width=2)
+            mini_sun(sun_l)
+            mini_earth(earth_l, 15, 9)
+            mini_moon(moon_l)
+
+            # neap tide (right): Moon at right angles to the Sun -> the solar and
+            # lunar pulls partially cancel, so the bulge is weaker and rounder.
+            sun_r, earth_r = (W*0.545, y0), (W*0.675, y0)
+            moon_r = (W*0.675, y0 + H*0.065)
+            d.line([sun_r, earth_r], fill=accent + (90,), width=2)
+            d.line([earth_r, moon_r], fill=accent + (90,), width=2)
+            mini_sun(sun_r)
+            mini_earth(earth_r, 10, 9)
+            mini_moon(moon_r)
         elif gid == "currents":
             for k in range(5):                                                     # looping arrows
                 y0 = H*0.18 + k*H*0.15
