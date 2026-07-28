@@ -142,22 +142,24 @@ enum QuizEngine {
                 explanation: "The \(c.name) lives at \(c.rangeLabel), which puts it in the \(correct)."))
         }
 
-        // 2) Which of these is larger?
+        // 2) Which of these grows longest? (four creatures, one unambiguous winner)
         let sized = creatures.filter { $0.lengthMeters > 0 }.seededShuffled(&rng)
-        for pair in stride(from: 0, to: min(16, sized.count - 1), by: 2) {
-            let a = sized[pair], b = sized[pair + 1]
-            guard a.lengthMeters != b.lengthMeters else { continue }
-            let bigger = a.lengthMeters > b.lengthMeters ? a : b
-            let opts = [a.name, b.name].seededShuffled(&rng)
+        for quad in stride(from: 0, to: min(24, sized.count - 3), by: 4) {
+            let group = Array(sized[quad..<(quad + 4)])
+            // Guard: every creature in the group must have a genuinely distinct
+            // length, otherwise two of them would tie for "longest".
+            guard Set(group.map { $0.lengthMeters }).count == group.count else { continue }
+            let winner = group.max(by: { $0.lengthMeters < $1.lengthMeters })!
+            let opts = group.map { $0.name }.seededShuffled(&rng)
             // Guard: two creatures sharing a display name would otherwise produce
-            // a "which is larger" question with two identical options.
+            // a "which grows longest" question with two identical options.
             guard Set(opts).count == opts.count else { continue }
-            let idx = opts.firstIndex(of: bigger.name) ?? 0
+            let idx = opts.firstIndex(of: winner.name) ?? 0
             out.append(QuizQuestion(
-                id: "s_\(a.id)_\(b.id)",
-                prompt: "Which of these grows longer?",
+                id: "s_\(group.map { $0.id }.joined(separator: "_"))",
+                prompt: "Which of these grows longest?",
                 options: opts, answer: idx,
-                explanation: "\(bigger.name) reaches about \(String(format: "%.2g", bigger.lengthMeters)) m."))
+                explanation: "\(winner.name) reaches about \(String(format: "%.2g", winner.lengthMeters)) m."))
         }
 
         // 3) Which of these makes its own light?

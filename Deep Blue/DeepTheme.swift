@@ -239,8 +239,13 @@ struct BannerHeader: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 150)
                 .clipped()
-            LinearGradient(colors: [.clear, Color.black.opacity(0.55)],
-                           startPoint: .center, endPoint: .bottom)
+            LinearGradient(
+                stops: [
+                    .init(color: .clear, location: 0.0),
+                    .init(color: Color.black.opacity(0.55), location: 0.5),
+                    .init(color: Color.black.opacity(0.88), location: 1.0)
+                ],
+                startPoint: UnitPoint(x: 0.5, y: 0.62), endPoint: .bottom)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.deepTitle(27)).foregroundColor(.white)
                 Text(caption).font(.deepBody(13)).foregroundColor(.white.opacity(0.92))
