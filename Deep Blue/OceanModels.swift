@@ -24,6 +24,46 @@ struct DepthZone: Identifiable {
     }
 }
 
+// MARK: - Conservation status
+
+enum ConservationStatus: String {
+    case leastConcern, nearThreatened, vulnerable, endangered, criticallyEndangered, dataDeficient
+
+    var label: String {
+        switch self {
+        case .leastConcern:    return "Least Concern"
+        case .nearThreatened:  return "Near Threatened"
+        case .vulnerable:      return "Vulnerable"
+        case .endangered:      return "Endangered"
+        case .criticallyEndangered: return "Critically Endangered"
+        case .dataDeficient:   return "Data Deficient"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .leastConcern:    return Sea.kelp
+        case .nearThreatened:  return Sea.teal
+        case .vulnerable:      return Sea.gold
+        case .endangered:      return Sea.coral
+        case .criticallyEndangered: return Color(red: 0.93, green: 0.29, blue: 0.28)
+        case .dataDeficient:   return Sea.inkFaint
+        }
+    }
+
+    /// Plain-English note shown under the pill.
+    var note: String {
+        switch self {
+        case .leastConcern:    return "Widespread and not currently at risk."
+        case .nearThreatened:  return "Close to qualifying as threatened."
+        case .vulnerable:      return "Facing a high risk in the wild."
+        case .endangered:      return "Facing a very high risk in the wild."
+        case .criticallyEndangered: return "Facing an extremely high risk of extinction in the wild."
+        case .dataDeficient:   return "Too little is known to judge its status — common for deep-sea life."
+        }
+    }
+}
+
 // MARK: - Creature
 
 struct Creature: Identifiable {
@@ -38,6 +78,8 @@ struct Creature: Identifiable {
     let lengthMeters: Double     // typical adult length, for the size-vs-you comparison
     let diet: String
     let facts: [String]
+    let conservation: ConservationStatus
+    let whyItMatters: String
     let glows: Bool
     let accent: Color
 

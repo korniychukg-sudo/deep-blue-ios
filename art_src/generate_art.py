@@ -1517,6 +1517,303 @@ def clip_grad_size(mask, top, bot, size):
     return g
 
 
+# ============================================================ GUIDE BANNERS
+
+# (id, top colour, bottom colour, accent) — palette follows the app's zones.
+GUIDES_ART = [
+    ("tides",         (26,86,140),  (6,26,60),   (250,210,140)),
+    ("currents",      (20,96,140),  (5,30,66),   (120,210,235)),
+    ("conveyor",      (12,60,110),  (3,18,44),   (150,190,255)),
+    ("pressure",      (10,44,92),   (2,12,32),   (120,180,230)),
+    ("light",         (30,110,165), (4,20,52),   (255,235,180)),
+    ("waves",         (28,104,150), (6,32,70),   (200,235,255)),
+    ("biolum",        (6,26,60),    (2,8,22),    (150,240,255)),
+    ("migration",     (8,34,74),    (2,10,26),   (170,220,255)),
+    ("snow",          (10,38,80),   (2,12,30),   (225,240,250)),
+    ("whalefall",     (7,28,62),    (2,9,24),    (215,220,230)),
+    ("chemo",         (14,30,58),   (3,10,24),   (255,130,95)),
+    ("adaptpressure", (9,32,70),    (2,10,26),   (170,150,240)),
+    ("gigantism",     (11,40,84),   (3,13,32),   (200,180,255)),
+    ("eyes",          (6,24,56),    (2,8,20),    (140,240,170)),
+    ("hunting",       (7,26,58),    (2,8,20),    (255,200,120)),
+    ("unmapped",      (10,42,86),   (3,14,34),   (140,205,240)),
+    ("humans",        (12,46,92),   (3,15,36),   (255,190,140)),
+    ("plastic",       (14,52,96),   (3,16,38),   (255,150,160)),
+    ("warming",       (30,80,110),  (8,24,48),   (255,160,120)),
+    ("protect",       (12,60,100),  (3,20,44),   (140,225,180)),
+]
+
+
+def _snow(d, W, H, rnd, n=140):
+    for _ in range(n):
+        x = rnd.randint(0, W); y = rnd.randint(0, H); r = rnd.randint(1, 3)
+        d.ellipse([x-r, y-r, x+r, y+r], fill=(225, 238, 248, rnd.randint(14, 52)))
+
+
+def gen_guides():
+    W, H = 1200, 520
+    import random as _r
+    for gid, top, bot, accent in GUIDES_ART:
+        name = "guide_" + gid
+        if not want(name):
+            continue
+        img = vgrad(W, H, top, bot).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        rnd = _r.Random(hash(gid) & 0xFFFF)
+
+        if gid == "tides":
+            # Earth with two tidal bulges, the Moon, and a spring/neap strip.
+            cx, cy = W * 0.36, H * 0.52
+            d.ellipse([cx-190, cy-118, cx+190, cy+118], fill=(30, 90, 140, 235))   # bulged ocean
+            d.ellipse([cx-120, cy-120, cx+120, cy+120], fill=(18, 52, 92, 255))    # land sphere
+            d.ellipse([W*0.80-34, cy-34, W*0.80+34, cy+34], fill=(235, 232, 220, 255))  # Moon
+            for k in range(9):                                                     # pull lines
+                yy = cy - 80 + k * 20
+                d.line([(cx+200, yy), (W*0.80-46, cy)], fill=accent + (60,), width=2)
+            d.text((W*0.05, H*0.06), "", fill=accent + (255,))
+
+            # spring vs. neap alignment schematics — two small footnote diagrams
+            # along the bottom, well clear of the main Earth/Moon illustration
+            # above (which bottoms out around H*0.75). Same three bodies as the
+            # main scene, tiny: Sun, Earth (with axis-aligned tidal bulges), Moon.
+            sun_col, moon_col = accent, (235, 232, 220)      # match main Moon
+            earth_col, bulge_col = (18, 52, 92), (30, 90, 140)  # match main Earth
+
+            def mini_sun(pt, r=8):
+                x, y = pt
+                img.alpha_composite(soft_glow((W, H),
+                    lambda dd, x=x, y=y, r=r: dd.ellipse([x-r*2, y-r*2, x+r*2, y+r*2], fill=255),
+                    sun_col, blur=10, alpha=150))
+                d.ellipse([x-r, y-r, x+r, y+r], fill=sun_col + (255,))
+
+            def mini_moon(pt, r=6):
+                x, y = pt
+                d.ellipse([x-r, y-r, x+r, y+r], fill=moon_col + (255,))
+
+            def mini_earth(pt, bulge_rx, bulge_ry, r=9):
+                x, y = pt
+                d.ellipse([x-bulge_rx, y-bulge_ry, x+bulge_rx, y+bulge_ry], fill=bulge_col + (235,))
+                d.ellipse([x-r, y-r, x+r, y+r], fill=earth_col + (255,))
+
+            y0 = H*0.90
+            # spring tide (left): Sun, Earth and Moon roughly in line -> pronounced,
+            # elongated tidal bulges along that same line.
+            sun_l, earth_l, moon_l = (W*0.07, y0), (W*0.20, y0), (W*0.335, y0)
+            d.line([sun_l, moon_l], fill=accent + (90,), width=2)
+            mini_sun(sun_l)
+            mini_earth(earth_l, 15, 9)
+            mini_moon(moon_l)
+
+            # neap tide (right): Moon at right angles to the Sun -> the solar and
+            # lunar pulls partially cancel, so the bulge is weaker and rounder.
+            sun_r, earth_r = (W*0.545, y0), (W*0.675, y0)
+            moon_r = (W*0.675, y0 + H*0.065)
+            d.line([sun_r, earth_r], fill=accent + (90,), width=2)
+            d.line([earth_r, moon_r], fill=accent + (90,), width=2)
+            mini_sun(sun_r)
+            mini_earth(earth_r, 10, 9)
+            mini_moon(moon_r)
+        elif gid == "currents":
+            for k in range(5):                                                     # looping arrows
+                y0 = H*0.18 + k*H*0.15
+                pts = [(W*0.06 + i*(W*0.88/40), y0 + math.sin(i/5.0 + k)*26) for i in range(41)]
+                d.line(pts, fill=accent + (150,), width=5)
+                ex, ey = pts[-1]
+                d.polygon([(ex+16, ey), (ex-8, ey-11), (ex-8, ey+11)], fill=accent + (200,))
+        elif gid == "conveyor":
+            # thermohaline "great conveyor belt": cold salty water sinks at the
+            # pole (left), creeps along the bottom, and rises elsewhere (right) —
+            # a vertical circulation loop, distinct from the horizontal gyres above.
+            left, right = W*0.22, W*0.80
+            top_y, bot_y = H*0.20, H*0.82
+            rad = 46
+
+            def arrow(px, py, dx, dy, a):
+                # dx, dy: unit direction of travel; draws a small triangle at (px,py)
+                perp = (-dy, dx)
+                tip = (px + dx*14, py + dy*14)
+                base1 = (px - dx*8 + perp[0]*9, py - dy*8 + perp[1]*9)
+                base2 = (px - dx*8 - perp[0]*9, py - dy*8 - perp[1]*9)
+                d.polygon([tip, base1, base2], fill=accent + (a,))
+
+            # surface run (warm, flows toward the pole => right to left)
+            d.line([(left+rad, top_y), (right-rad, top_y)], fill=accent + (170,), width=6)
+            arrow(left+rad+34, top_y, -1, 0, 220)
+            # sinking limb at the pole (descending)
+            d.line([(left, top_y+rad), (left, bot_y-rad)], fill=accent + (205,), width=7)
+            arrow(left, bot_y-rad-30, 0, 1, 230)
+            d.ellipse([left-26, top_y-26, left+26, top_y+26], fill=(224, 232, 248, 235))  # cold dense water
+            # deep, slow bottom run (spreads away from the pole => left to right), faint
+            d.line([(left+rad, bot_y), (right-rad, bot_y)], fill=accent + (85,), width=4)
+            arrow(right-rad-34, bot_y, 1, 0, 150)
+            # rising limb (upwelling, ascending)
+            d.line([(right, bot_y-rad), (right, top_y+rad)], fill=accent + (205,), width=7)
+            arrow(right, top_y+rad+30, 0, -1, 230)
+            # rounded corners closing the loop into a racetrack
+            d.arc([left, top_y, left+2*rad, top_y+2*rad], 180, 270, fill=accent + (185,), width=6)
+            d.arc([right-2*rad, top_y, right, top_y+2*rad], 270, 360, fill=accent + (185,), width=6)
+            d.arc([right-2*rad, bot_y-2*rad, right, bot_y], 0, 90, fill=accent + (110,), width=4)
+            d.arc([left, bot_y-2*rad, left+2*rad, bot_y], 90, 180, fill=accent + (110,), width=4)
+        elif gid == "pressure":
+            for k in range(7):                                                     # inward arrows
+                yy = H*0.14 + k*H*0.12
+                d.line([(W*0.10, yy), (W*0.42, yy)], fill=accent + (150,), width=4)
+                d.polygon([(W*0.45, yy), (W*0.40, yy-9), (W*0.40, yy+9)], fill=accent + (200,))
+                d.line([(W*0.90, yy), (W*0.58, yy)], fill=accent + (150,), width=4)
+                d.polygon([(W*0.55, yy), (W*0.60, yy-9), (W*0.60, yy+9)], fill=accent + (200,))
+            d.ellipse([W*0.46, H*0.40, W*0.54, H*0.60], fill=(240, 245, 255, 220))
+        elif gid == "light":
+            for k in range(6):                                                     # fading shafts
+                x = W*0.10 + k*W*0.15
+                sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                ImageDraw.Draw(sh).polygon([(x, 0), (x+70, 0), (x-110, H), (x-200, H)],
+                                           fill=accent + (46,))
+                img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(26)))
+        elif gid == "waves":
+            for k in range(4):
+                y0 = H*0.30 + k*H*0.16
+                pts = [(i*(W/60.0), y0 + math.sin(i/4.0)*22) for i in range(61)]
+                d.line(pts, fill=accent + (140 - k*24,), width=5)
+            for cxp in (W*0.2, W*0.5, W*0.8):                                       # orbital circles
+                d.ellipse([cxp-26, H*0.34-26, cxp+26, H*0.34+26], outline=accent + (170,), width=3)
+        elif gid in ("biolum", "eyes"):
+            for _ in range(16):                                                     # glowing points
+                x = rnd.randint(int(W*0.06), int(W*0.94)); y = rnd.randint(int(H*0.14), int(H*0.86))
+                r = rnd.randint(7, 20)
+                img.alpha_composite(soft_glow((W, H),
+                    lambda dd, x=x, y=y, r=r: dd.ellipse([x-r*1.8, y-r*1.8, x+r*1.8, y+r*1.8], fill=255),
+                    accent, blur=10, alpha=210))
+                d.ellipse([x-r*0.45, y-r*0.45, x+r*0.45, y+r*0.45], fill=accent + (235,))
+        elif gid == "migration":
+            for _ in range(46):
+                x = rnd.randint(0, W); y = rnd.randint(0, H); r = rnd.randint(2, 6)
+                d.ellipse([x-r, y-r, x+r, y+r], fill=accent + (rnd.randint(60, 150),))
+            for k in range(7):
+                x = W*0.10 + k*W*0.13
+                d.line([(x, H*0.80), (x, H*0.22)], fill=accent + (130,), width=4)
+                d.polygon([(x, H*0.16), (x-11, H*0.26), (x+11, H*0.26)], fill=accent + (190,))
+        elif gid == "snow":
+            # marine snow: a fall of clumped organic flakes drifting down through
+            # dark water — deliberately larger/irregular vs. the fine background
+            # speckle added by _snow() below, with a glow and drift-trail so they
+            # read as falling, and varied opacity for near/bright vs far/dim.
+            flake = (196, 214, 232)  # muted, slightly cooler than the pale accent
+            for _ in range(32):
+                cx = rnd.randint(int(W*0.04), int(W*0.96))
+                cy = rnd.randint(int(H*0.08), int(H*0.92))
+                near = rnd.random()                      # 0 = far/dim/small, 1 = near/bright/large
+                base_r = 4 + near*9
+                alpha = int(70 + near*150)
+                trail = 16 + near*26
+                d.line([(cx - trail*0.25, cy - trail), (cx, cy)],
+                       fill=flake + (int(alpha*0.4),), width=2)
+                if near > 0.3:
+                    img.alpha_composite(soft_glow((W, H),
+                        lambda dd, cx=cx, cy=cy, r=base_r: dd.ellipse(
+                            [cx-r*2.4, cy-r*2.4, cx+r*2.4, cy+r*2.4], fill=255),
+                        flake, blur=9, alpha=int(80 + near*100)))
+                for _b in range(rnd.randint(2, 4)):        # small cluster of touching blobs
+                    ang = rnd.uniform(0, 2*math.pi)
+                    dist = base_r * rnd.uniform(0.25, 0.85)
+                    bx, by = cx + math.cos(ang)*dist, cy + math.sin(ang)*dist
+                    br = base_r * rnd.uniform(0.55, 1.0)
+                    d.ellipse([bx-br, by-br, bx+br, by+br], fill=flake + (alpha,))
+        elif gid == "whalefall":
+            cx, cy = W*0.5, H*0.66
+            d.ellipse([cx-330, cy-30, cx+330, cy+80], fill=(210, 214, 224, 60))
+            for i in range(11):
+                x = cx - 300 + i*60
+                d.arc([x-52, cy-180, x+52, cy+50], 200, 340, fill=(232, 234, 240, 220), width=10)
+            d.line([(cx-330, cy+14), (cx+330, cy+14)], fill=(238, 240, 246, 210), width=8)
+        elif gid == "chemo":
+            for (x, w, h) in ((W*0.26, 78, 300), (W*0.52, 112, 372), (W*0.76, 68, 254)):
+                d.polygon([(x-w, H), (x-w*0.42, H-h), (x+w*0.42, H-h), (x+w, H)], fill=(26, 22, 30, 255))
+                img.alpha_composite(soft_glow((W, H),
+                    lambda dd, x=x, h=h: dd.ellipse([x-56, H-h-190, x+56, H-h+30], fill=255),
+                    (60, 66, 84), blur=52, alpha=150))
+                img.alpha_composite(soft_glow((W, H),
+                    lambda dd, x=x, h=h: dd.ellipse([x-28, H-h-24, x+28, H-h+24], fill=255),
+                    accent, blur=22, alpha=225))
+        elif gid in ("adaptpressure", "gigantism"):
+            n = 3 if gid == "gigantism" else 5
+            for k in range(n):                                                      # size / squeeze steps
+                s = 26 + k*(34 if gid == "gigantism" else 16)
+                x = W*0.16 + k*W*0.17
+                d.ellipse([x-s, H*0.52-s, x+s, H*0.52+s], outline=accent + (190,), width=4)
+        elif gid == "hunting":
+            img.alpha_composite(soft_glow((W, H),
+                lambda dd: dd.ellipse([W*0.62-24, H*0.30-24, W*0.62+24, H*0.30+24], fill=255),
+                accent, blur=26, alpha=235))
+            d.line([(W*0.44, H*0.66), (W*0.62, H*0.32)], fill=(230, 235, 245, 210), width=5)
+            for i in range(11):                                                     # tooth row
+                x = W*0.30 + i*W*0.035
+                d.polygon([(x, H*0.72), (x-9, H*0.86), (x+9, H*0.86)], fill=(238, 242, 250, 225))
+        elif gid == "unmapped":
+            for gx in range(9):                                                     # survey grid
+                x = W*0.06 + gx*W*0.11
+                d.line([(x, H*0.14), (x, H*0.86)], fill=accent + (70,), width=2)
+            for gy in range(6):
+                y = H*0.14 + gy*H*0.145
+                d.line([(W*0.06, y), (W*0.94, y)], fill=accent + (70,), width=2)
+            d.polygon([(W*0.30, H*0.78), (W*0.44, H*0.40), (W*0.58, H*0.78)], fill=accent + (150,))
+        elif gid == "humans":
+            cx, cy = W*0.5, H*0.5
+            d.ellipse([cx-96, cy-96, cx+96, cy+96], fill=(226, 230, 238, 245))      # crew sphere
+            d.ellipse([cx-40, cy-40, cx+40, cy+40], fill=(20, 44, 70, 255))
+            d.ellipse([cx-30, cy-30, cx+30, cy+30], fill=(150, 220, 245, 225))
+            d.line([(cx, cy-96), (cx, H*0.06)], fill=(220, 225, 235, 200), width=6)
+        elif gid == "plastic":
+            for _ in range(13):                                                     # drifting fragments
+                x = rnd.randint(int(W*0.08), int(W*0.92)); y = rnd.randint(int(H*0.14), int(H*0.86))
+                w = rnd.randint(26, 66); h = rnd.randint(14, 38)
+                d.rounded_rectangle([x-w//2, y-h//2, x+w//2, y+h//2], radius=8,
+                                    fill=accent + (rnd.randint(90, 170),))
+        elif gid == "warming":
+            for k in range(6):                                                      # rising heat bars
+                x = W*0.12 + k*W*0.14
+                hgt = H*(0.18 + k*0.10)
+                d.rounded_rectangle([x-26, H*0.86-hgt, x+26, H*0.86], radius=14,
+                                    fill=accent + (120 + k*18,))
+        else:  # protect
+            d.polygon([(W*0.5, H*0.14), (W*0.72, H*0.28), (W*0.72, H*0.58),
+                       (W*0.5, H*0.84), (W*0.28, H*0.58), (W*0.28, H*0.28)],
+                      outline=accent + (220,), width=7)
+            d.polygon([(W*0.5, H*0.24), (W*0.64, H*0.33), (W*0.64, H*0.56),
+                       (W*0.5, H*0.74), (W*0.36, H*0.56), (W*0.36, H*0.33)],
+                      fill=accent + (60,))
+
+        _snow(d, W, H, rnd)
+        img.convert("RGB").save(os.path.join(OUT, name + ".png"))
+        print("  ", name)
+
+
+def gen_learn_banner():
+    name = "banner_learn"
+    if not want(name):
+        return
+    W, H = 1200, 520
+    import random as _r
+    rnd = _r.Random(4242)
+    img = vgrad(W, H, (18, 74, 126), (4, 18, 46)).convert("RGBA")
+    d = ImageDraw.Draw(img)
+    # An open book over a wave.
+    cx, cy = W*0.5, H*0.46
+    d.polygon([(cx, cy-96), (cx-250, cy-58), (cx-250, cy+112), (cx, cy+74)], fill=(232, 238, 248, 240))
+    d.polygon([(cx, cy-96), (cx+250, cy-58), (cx+250, cy+112), (cx, cy+74)], fill=(206, 218, 236, 240))
+    d.line([(cx, cy-96), (cx, cy+74)], fill=(150, 168, 196, 255), width=6)
+    for k in range(4):
+        y = cy - 40 + k*30
+        d.line([(cx-206, y), (cx-40, y+8)], fill=(150, 170, 200, 200), width=5)
+        d.line([(cx+40, y+8), (cx+206, y)], fill=(150, 170, 200, 200), width=5)
+    for k in range(3):
+        y0 = H*0.80 + k*22
+        pts = [(i*(W/60.0), y0 + math.sin(i/4.5)*14) for i in range(61)]
+        d.line(pts, fill=(140, 215, 255, 150 - k*36), width=6)
+    _snow(d, W, H, rnd, n=110)
+    img.convert("RGB").save(os.path.join(OUT, name + ".png"))
+    print("  ", name)
+
+
 # ============================================================ APP ICON
 
 def gen_icon():
@@ -1558,8 +1855,10 @@ if __name__ == "__main__":
     print("Deep Blue art:")
     gen_backdrops()
     gen_banners()
+    gen_learn_banner()
     gen_scenes()
     gen_vessels()
+    gen_guides()
     gen_creatures()
     gen_portraits()
     gen_icon()

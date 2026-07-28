@@ -36,6 +36,16 @@ struct JournalView: View {
         }
     }
 
+    /// The history array is trimmed to the most recent 60 entries, so once it is
+    /// full the true lifetime count may be higher — say "at least" only then;
+    /// otherwise the count is exact.
+    private var expeditionSummary: String {
+        let count = store.expeditionHistory.count
+        let noun = count == 1 ? "expedition" : "expeditions"
+        let prefix = count >= 60 ? "At least " : ""
+        return "\(prefix)\(count) \(noun) completed"
+    }
+
     private var overviewCard: some View {
         GlassCard {
             HStack(spacing: 16) {
@@ -47,7 +57,7 @@ struct JournalView: View {
                         .font(.deepBody(12)).foregroundColor(Sea.inkSoft)
                     Text("Deepest dive: \(store.deepestReached.formattedDepth) m")
                         .font(.deepBody(12, .semibold)).foregroundColor(Sea.aqua)
-                    Text("At least \(store.expeditionHistory.count) expeditions completed")
+                    Text(expeditionSummary)
                         .font(.deepBody(12, .semibold)).foregroundColor(Sea.gold)
                 }
                 Spacer()

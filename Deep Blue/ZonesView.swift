@@ -280,11 +280,17 @@ struct LandmarksView: View {
 // MARK: - Glossary screen
 
 struct GlossaryView: View {
+    @EnvironmentObject var store: DeepStore
     var body: some View {
         ZStack {
             OceanBackdrop(colors: [Sea.deep, Sea.abyss, Sea.trench])
             ScrollView(showsIndicators: false) {
-                VStack(spacing: 12) {
+                // LazyVStack so `.onAppear` below fires only for rows actually
+                // scrolled into view — a plain VStack renders all 52 rows up front,
+                // firing every `.onAppear` in the same frame and marking every
+                // term "opened" (and unlocking the glossary award) just by
+                // entering the screen.
+                LazyVStack(spacing: 12) {
                     ForEach(Array(Ocean.glossary.enumerated()), id: \.offset) { _, item in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(item.0).font(.deepBody(15, .bold)).foregroundColor(Sea.aqua)
@@ -297,6 +303,7 @@ struct GlossaryView: View {
                             .fill(Sea.card.opacity(0.7))
                             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
                                 .stroke(Sea.stroke.opacity(0.3), lineWidth: 1)))
+                        .onAppear { store.markTermOpened(item.0) }
                     }
                     Color.clear.frame(height: 90)
                 }

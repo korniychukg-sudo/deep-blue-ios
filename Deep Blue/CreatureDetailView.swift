@@ -19,6 +19,7 @@ struct CreatureDetailView: View {
                     statRow
                     depthCard
                     factsCard
+                    mattersCard
                     zoneCard
                     Color.clear.frame(height: 20)
                 }
@@ -56,19 +57,28 @@ struct CreatureDetailView: View {
             .stroke(Sea.stroke.opacity(0.4), lineWidth: 1))
     }
 
+    // Up to three pills (zone, bioluminescent, conservation status). The worst
+    // case — e.g. "Twilight Zone" + "Bioluminescent" + "Data Deficient" — runs
+    // wider than the screen on a 320pt-wide iPhone SE (1st gen), which still
+    // ships on iOS 15.6. A horizontal scroll view lets the row degrade
+    // gracefully instead of overlapping the content beside it; the common
+    // two-pill case still just sits flush left, unchanged.
     private var tags: some View {
-        HStack(spacing: 8) {
-            Pill(text: zone.name, color: zone.accent)
-            if creature.glows {
-                HStack(spacing: 5) {
-                    GlowDot(color: Sea.glow, size: 7, animate: false)
-                    Text("Bioluminescent").font(.deepBody(11, .bold)).foregroundColor(Sea.glow)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                Pill(text: zone.name, color: zone.accent)
+                if creature.glows {
+                    HStack(spacing: 5) {
+                        GlowDot(color: Sea.glow, size: 7, animate: false)
+                        Text("Bioluminescent").font(.deepBody(11, .bold)).foregroundColor(Sea.glow)
+                    }
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(Capsule().fill(Sea.glow.opacity(0.14)))
+                    .overlay(Capsule().stroke(Sea.glow.opacity(0.4), lineWidth: 1))
                 }
-                .padding(.horizontal, 10).padding(.vertical, 5)
-                .background(Capsule().fill(Sea.glow.opacity(0.14)))
-                .overlay(Capsule().stroke(Sea.glow.opacity(0.4), lineWidth: 1))
+                Pill(text: creature.conservation.label, color: creature.conservation.color)
             }
-            Spacer()
+            .padding(.trailing, 2)
         }
     }
 
@@ -149,6 +159,24 @@ struct CreatureDetailView: View {
                             .lineSpacing(2)
                     }
                 }
+            }
+        }
+    }
+
+    private var mattersCard: some View {
+        GlassCard(tint: Sea.panel) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Why it matters").font(.deepBody(15, .bold)).foregroundColor(Sea.ink)
+                Text(creature.whyItMatters)
+                    .font(.deepBody(14)).foregroundColor(Sea.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true).lineSpacing(2)
+                HStack(spacing: 8) {
+                    Circle().fill(creature.conservation.color).frame(width: 9, height: 9)
+                    Text(creature.conservation.note)
+                        .font(.deepBody(12)).foregroundColor(Sea.inkFaint)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.top, 2)
             }
         }
     }
