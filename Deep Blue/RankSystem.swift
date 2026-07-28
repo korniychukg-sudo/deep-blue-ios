@@ -13,6 +13,8 @@ enum XPAward {
     static let depthStep = 3     // per 500 m of new personal-best depth
     static let expedition = 15   // completing the daily expedition
     static let zone = 10         // entering a zone for the first time
+    static let quiz = 2          // a correct quiz answer
+    static let guide = 6         // reading a guide for the first time
 }
 
 enum Ranks {
