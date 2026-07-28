@@ -4,6 +4,7 @@ struct GuideDetailView: View {
     @EnvironmentObject var store: DeepStore
     let guide: Guide
     @State private var selected: Creature? = nil
+    @State private var stillHere = false
 
     private var relatedCreatures: [Creature] {
         guide.creatures.compactMap { Ocean.creature($0) }
@@ -98,7 +99,17 @@ struct GuideDetailView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { store.markGuideRead(guide.id) }
+        .onAppear {
+            // Require a few seconds of dwell time before crediting the guide as
+            // read, rather than awarding XP the instant the screen appears —
+            // long enough to have actually looked at the header, short enough
+            // not to feel withheld from someone genuinely reading.
+            stillHere = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                if stillHere { store.markGuideRead(guide.id) }
+            }
+        }
+        .onDisappear { stillHere = false }
         .sheet(item: $selected) { c in
             CreatureDetailView(creature: c).environmentObject(store)
         }

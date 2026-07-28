@@ -262,7 +262,7 @@ enum Guides {
 
         Guide(id: "humans", category: .oceanAndUs,
               title: "How Deep People Have Gone",
-              teaser: "Fewer people have visited the deepest point than have walked on the Moon.",
+              teaser: "Far more people have summited Everest than have ever reached the deepest point of the ocean.",
               art: "guide_humans",
               body: [
                 "In January 1960 the bathyscaphe Trieste carried two men to the floor of the Challenger Deep, almost eleven kilometres down. On the way a window cracked with a bang. They landed, stayed about twenty minutes in a cloud of stirred-up silt, and came back up.",

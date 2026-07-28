@@ -116,6 +116,29 @@ enum QuizEngine {
                      explanation: "Satellites infer shape from gravity, missing anything smaller than about a kilometre."),
     ]
 
+    /// The authored questions with each question's options deterministically
+    /// shuffled and `answer` remapped to the correct option's new index.
+    /// Every authored question above is written with the correct option
+    /// first (`answer: 0`) for readability — without this step the first
+    /// button would always be correct, so tapping it every time would score
+    /// roughly 40% of a round for free.
+    static func authoredShuffled(seed: Int) -> [QuizQuestion] {
+        var rng = SeededRNG(seed: seed &+ 104_729)
+        return authored.map { q in
+            let correctText = q.options[q.answer]
+            let opts = q.options.seededShuffled(&rng)
+            // Guard: a shuffle that collided two identical option strings
+            // (not expected for any authored question today, but checked in
+            // case one is ever added) would leave two indistinguishable
+            // choices, one silently marked correct — fall back to the
+            // original ordering rather than emit a broken question.
+            guard Set(opts).count == opts.count else { return q }
+            let idx = opts.firstIndex(of: correctText) ?? q.answer
+            return QuizQuestion(id: q.id, prompt: q.prompt, options: opts,
+                                 answer: idx, explanation: q.explanation)
+        }
+    }
+
     // MARK: - Generated questions (from the creature data)
 
     /// Builds data-derived questions. Deterministic for a given seed.
@@ -139,15 +162,28 @@ enum QuizEngine {
                 id: "z_\(c.id)",
                 prompt: "In which zone would you meet the \(c.name)?",
                 options: opts, answer: idx,
-                explanation: "The \(c.name) lives at \(c.rangeLabel), which puts it in the \(correct)."))
+                // `zone` reflects where the creature is encountered during the dive
+                // (its `appear` depth), not its full habitat range — many creatures
+                // range across several zones, so wording this off `rangeLabel`
+                // (e.g. "lives at 200–5,000 m, which puts it in the Midnight Zone")
+                // is a non-sequitur for any wide-ranging animal.
+                explanation: "You encounter the \(c.name) at about \(c.appear.formattedDepth) m into the dive, which is in the \(correct)."))
         }
 
         // 2) Which of these grows longest? (four creatures, one unambiguous winner)
-        let sized = creatures.filter { $0.lengthMeters > 0 }.seededShuffled(&rng)
+        // The manta's `lengthMeters` (5.5) records its wingspan, not a body length,
+        // so it cannot be compared against the other creatures' lengths here.
+        let sized = creatures.filter { $0.lengthMeters > 0 && $0.id != "manta" }.seededShuffled(&rng)
         for quad in stride(from: 0, to: min(24, sized.count - 3), by: 4) {
             let group = Array(sized[quad..<(quad + 4)])
-            // Guard: every creature in the group must have a genuinely distinct
-            // length, otherwise two of them would tie for "longest".
+            let lengths = group.map { $0.lengthMeters }.sorted(by: >)
+            // Guard: require the largest to be at least ~2.75x the next largest.
+            // Several creatures' `lengthMeters` values sit close together (or even
+            // disagree with the size shown on their own detail screen — e.g. Great
+            // Hammerhead 4.5 m vs Great White 4.6 m, both displayed as "Up to 6 m"),
+            // so a narrow margin would make the "correct" answer arguable. Also
+            // covers the tie case the old duplicate-length guard handled.
+            guard lengths[0] >= lengths[1] * 2.75 else { continue }
             guard Set(group.map { $0.lengthMeters }).count == group.count else { continue }
             let winner = group.max(by: { $0.lengthMeters < $1.lengthMeters })!
             let opts = group.map { $0.name }.seededShuffled(&rng)
@@ -186,7 +222,7 @@ enum QuizEngine {
 
     /// The full question pool for a given seed.
     static func pool(seed: Int = 0) -> [QuizQuestion] {
-        generated(seed: seed) + authored
+        generated(seed: seed) + authoredShuffled(seed: seed)
     }
 
     /// One round. `seed` should be the store's `quizRounds` counter.

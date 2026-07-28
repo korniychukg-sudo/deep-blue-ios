@@ -121,7 +121,7 @@ enum Ocean {
                     "Colourful algae live inside its mantle and feed it with sunlight.",
                     "The largest shells weigh as much as two adult people."
                  ],
-                 conservation: .vulnerable,
+                 conservation: .criticallyEndangered,
                  whyItMatters: "It farms algae in its own flesh and builds reef structure that outlives it by centuries.",
                  glows: false, accent: Sea.teal),
         Creature(id: "herring", name: "Atlantic Herring", sci: "Clupea harengus",
@@ -525,7 +525,10 @@ enum Ocean {
                  whyItMatters: "The deepest-living octopus known, hovering above the sediment and eating what the seafloor offers.",
                  glows: false, accent: Sea.coral),
 
-        // ---------------- Abyssal ----------------
+        // ---------------- Midnight (vent community) ----------------
+        // Still zone: 2 (Midnight) — these three live around hydrothermal
+        // vents on the abyssal plains but their appear/rangeTop/rangeBottom
+        // keep them classed in the Midnight Zone, not the Abyssal Zone below.
         Creature(id: "yeti_crab", name: "Yeti Crab", sci: "Kiwa hirsuta",
                  zone: 2, appear: 2400, rangeTop: 2200, rangeBottom: 2600,
                  size: "About 15 cm", lengthMeters: 0.15, diet: "Bacteria it farms on its arms",
@@ -559,6 +562,7 @@ enum Ocean {
                  conservation: .leastConcern,
                  whyItMatters: "Its burglar-alarm flash recruits larger predators to attack its attacker — a defence by proxy.",
                  glows: true, accent: Sea.coral),
+        // ---------------- Abyssal ----------------
         Creature(id: "grenadier", name: "Abyssal Grenadier", sci: "Coryphaenoides armatus",
                  zone: 3, appear: 4200, rangeTop: 2000, rangeBottom: 7000,
                  size: "Up to 1 m", lengthMeters: 1.0, diet: "Carcasses, small animals",
@@ -826,7 +830,11 @@ enum Ocean {
 
     // MARK: - Glossary
 
-    static let glossary: [(String, String)] = [
+    /// Sorted alphabetically by term below; the raw list is authored roughly
+    /// by theme, which is easier to write but not what a glossary should show.
+    static let glossary: [(String, String)] = glossaryEntries.sorted { $0.0 < $1.0 }
+
+    private static let glossaryEntries: [(String, String)] = [
         ("Abyssal plain", "The vast, flat expanse of deep seafloor, mostly around 3,000–6,000 m down."),
         ("Absorption", "The way water soaks up light colour by colour — red first, blue last."),
         ("Atmosphere", "A unit of pressure. One is the air's weight at sea level; water adds another every 10 m."),

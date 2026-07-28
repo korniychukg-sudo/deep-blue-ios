@@ -285,7 +285,12 @@ struct GlossaryView: View {
         ZStack {
             OceanBackdrop(colors: [Sea.deep, Sea.abyss, Sea.trench])
             ScrollView(showsIndicators: false) {
-                VStack(spacing: 12) {
+                // LazyVStack so `.onAppear` below fires only for rows actually
+                // scrolled into view — a plain VStack renders all 52 rows up front,
+                // firing every `.onAppear` in the same frame and marking every
+                // term "opened" (and unlocking the glossary award) just by
+                // entering the screen.
+                LazyVStack(spacing: 12) {
                     ForEach(Array(Ocean.glossary.enumerated()), id: \.offset) { _, item in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(item.0).font(.deepBody(15, .bold)).foregroundColor(Sea.aqua)
