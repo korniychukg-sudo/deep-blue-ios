@@ -34,6 +34,9 @@
 		DB0000000000000000000138 /* RankEmblem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000038 /* RankEmblem.swift */; };
 		DB0000000000000000000140 /* GuideData.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000040 /* GuideData.swift */; };
 		DB0000000000000000000141 /* QuizEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000041 /* QuizEngine.swift */; };
+		DB0000000000000000000142 /* LearnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000042 /* LearnView.swift */; };
+		DB0000000000000000000143 /* GuideDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000043 /* GuideDetailView.swift */; };
+		DB0000000000000000000144 /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000044 /* QuizView.swift */; };
 		DB0000000000000000000120 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000020 /* Assets.xcassets */; };
 		DB0000000000000000000121 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000021 /* Art */; };
 		DB0000000000000000000122 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000024 /* PrivacyInfo.xcprivacy */; };
@@ -67,6 +70,9 @@
 		DB0000000000000000000038 /* RankEmblem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankEmblem.swift; sourceTree = "<group>"; };
 		DB0000000000000000000040 /* GuideData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideData.swift; sourceTree = "<group>"; };
 		DB0000000000000000000041 /* QuizEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizEngine.swift; sourceTree = "<group>"; };
+		DB0000000000000000000042 /* LearnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000043 /* GuideDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideDetailView.swift; sourceTree = "<group>"; };
+		DB0000000000000000000044 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
 		DB0000000000000000000020 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DB0000000000000000000021 /* Art */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Art; sourceTree = "<group>"; };
 		DB0000000000000000000022 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -123,6 +129,9 @@
 				DB0000000000000000000038 /* RankEmblem.swift */,
 				DB0000000000000000000040 /* GuideData.swift */,
 				DB0000000000000000000041 /* QuizEngine.swift */,
+				DB0000000000000000000042 /* LearnView.swift */,
+				DB0000000000000000000043 /* GuideDetailView.swift */,
+				DB0000000000000000000044 /* QuizView.swift */,
 				DB0000000000000000000020 /* Assets.xcassets */,
 				DB0000000000000000000021 /* Art */,
 				DB0000000000000000000022 /* Info.plist */,
@@ -237,6 +246,9 @@
 				DB0000000000000000000138 /* RankEmblem.swift in Sources */,
 				DB0000000000000000000140 /* GuideData.swift in Sources */,
 				DB0000000000000000000141 /* QuizEngine.swift in Sources */,
+				DB0000000000000000000142 /* LearnView.swift in Sources */,
+				DB0000000000000000000143 /* GuideDetailView.swift in Sources */,
+				DB0000000000000000000144 /* QuizView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

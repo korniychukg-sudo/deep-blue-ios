@@ -330,6 +330,44 @@ struct DepthGlyph: View {
     }
 }
 
+/// Learn tab — an open book above a wave.
+struct LearnGlyph: View {
+    var size: CGFloat = 24
+    var color: Color = Sea.ink
+    var body: some View {
+        Canvas { ctx, s in
+            let w = s.width, h = s.height
+            let lw = size * 0.085
+            var left = Path()
+            left.move(to: .init(x: w*0.5, y: h*0.24))
+            left.addLine(to: .init(x: w*0.14, y: h*0.34))
+            left.addLine(to: .init(x: w*0.14, y: h*0.66))
+            left.addLine(to: .init(x: w*0.5, y: h*0.56))
+            ctx.stroke(left, with: .color(color), style: .init(lineWidth: lw, lineJoin: .round))
+            var right = Path()
+            right.move(to: .init(x: w*0.5, y: h*0.24))
+            right.addLine(to: .init(x: w*0.86, y: h*0.34))
+            right.addLine(to: .init(x: w*0.86, y: h*0.66))
+            right.addLine(to: .init(x: w*0.5, y: h*0.56))
+            ctx.stroke(right, with: .color(color), style: .init(lineWidth: lw, lineJoin: .round))
+            var spine = Path()
+            spine.move(to: .init(x: w*0.5, y: h*0.24))
+            spine.addLine(to: .init(x: w*0.5, y: h*0.56))
+            ctx.stroke(spine, with: .color(color), lineWidth: lw)
+            var wave = Path()
+            wave.move(to: .init(x: w*0.10, y: h*0.82))
+            for i in 0...24 {
+                let t = Double(i)/24.0
+                wave.addLine(to: .init(x: w*(0.10 + 0.80*t),
+                                       y: h*0.82 + sin(t*6.0)*h*0.05))
+            }
+            ctx.stroke(wave, with: .color(color.opacity(0.8)),
+                       style: .init(lineWidth: lw*0.9, lineCap: .round))
+        }
+        .frame(width: size, height: size)
+    }
+}
+
 /// Award medallion.
 struct AwardGlyph: View {
     var size: CGFloat = 22

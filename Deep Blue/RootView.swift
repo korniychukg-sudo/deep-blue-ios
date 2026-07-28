@@ -11,6 +11,7 @@ struct RootView: View {
                 case 0: DiveView()
                 case 1: NavigationView { JournalView() }.navigationViewStyle(StackNavigationViewStyle())
                 case 2: NavigationView { ZonesView() }.navigationViewStyle(StackNavigationViewStyle())
+                case 3: NavigationView { LearnView() }.navigationViewStyle(StackNavigationViewStyle())
                 default: NavigationView { MoreView() }.navigationViewStyle(StackNavigationViewStyle())
                 }
             }
@@ -23,10 +24,11 @@ struct RootView: View {
 
     private var tabBar: some View {
         HStack(spacing: 0) {
-            tabButton(0, "Dive",    AnyView(DiveGlyph(size: 24, color: color(0))))
-            tabButton(1, "Journal", AnyView(JournalGlyph(size: 24, color: color(1))))
-            tabButton(2, "Zones",   AnyView(ZonesGlyph(size: 24, color: color(2))))
-            tabButton(3, "More",    AnyView(MoreGlyph(size: 24, color: color(3))))
+            tabButton(0, "Dive",    AnyView(DiveGlyph(size: 23, color: color(0))))
+            tabButton(1, "Journal", AnyView(JournalGlyph(size: 23, color: color(1))))
+            tabButton(2, "Zones",   AnyView(ZonesGlyph(size: 23, color: color(2))))
+            tabButton(3, "Learn",   AnyView(LearnGlyph(size: 23, color: color(3))))
+            tabButton(4, "More",    AnyView(MoreGlyph(size: 23, color: color(4))))
         }
         .padding(.top, 9)
         .padding(.bottom, 3)

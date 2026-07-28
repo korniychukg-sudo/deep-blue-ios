@@ -280,6 +280,7 @@ struct LandmarksView: View {
 // MARK: - Glossary screen
 
 struct GlossaryView: View {
+    @EnvironmentObject var store: DeepStore
     var body: some View {
         ZStack {
             OceanBackdrop(colors: [Sea.deep, Sea.abyss, Sea.trench])
@@ -297,6 +298,7 @@ struct GlossaryView: View {
                             .fill(Sea.card.opacity(0.7))
                             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
                                 .stroke(Sea.stroke.opacity(0.3), lineWidth: 1)))
+                        .onAppear { store.markTermOpened(item.0) }
                     }
                     Color.clear.frame(height: 90)
                 }
