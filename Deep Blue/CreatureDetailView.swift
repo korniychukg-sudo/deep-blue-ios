@@ -19,6 +19,7 @@ struct CreatureDetailView: View {
                     statRow
                     depthCard
                     factsCard
+                    mattersCard
                     zoneCard
                     Color.clear.frame(height: 20)
                 }
@@ -68,6 +69,7 @@ struct CreatureDetailView: View {
                 .background(Capsule().fill(Sea.glow.opacity(0.14)))
                 .overlay(Capsule().stroke(Sea.glow.opacity(0.4), lineWidth: 1))
             }
+            Pill(text: creature.conservation.label, color: creature.conservation.color)
             Spacer()
         }
     }
@@ -149,6 +151,24 @@ struct CreatureDetailView: View {
                             .lineSpacing(2)
                     }
                 }
+            }
+        }
+    }
+
+    private var mattersCard: some View {
+        GlassCard(tint: Sea.panel) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Why it matters").font(.deepBody(15, .bold)).foregroundColor(Sea.ink)
+                Text(creature.whyItMatters)
+                    .font(.deepBody(14)).foregroundColor(Sea.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true).lineSpacing(2)
+                HStack(spacing: 8) {
+                    Circle().fill(creature.conservation.color).frame(width: 9, height: 9)
+                    Text(creature.conservation.note)
+                        .font(.deepBody(12)).foregroundColor(Sea.inkFaint)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.top, 2)
             }
         }
     }
