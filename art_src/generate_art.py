@@ -1577,13 +1577,47 @@ def gen_guides():
                 d.rectangle([W*0.05, H*0.83, W*0.36, H*0.90], fill=accent + (120,))
                 d.rectangle([W*0.50, H*0.83, W*0.89, H*0.90], outline=(160,200,240,170), width=3)
                 d.rectangle([W*0.50, H*0.83, W*0.63, H*0.90], fill=(160,200,240,120))
-        elif gid in ("currents", "conveyor"):
+        elif gid == "currents":
             for k in range(5):                                                     # looping arrows
                 y0 = H*0.18 + k*H*0.15
                 pts = [(W*0.06 + i*(W*0.88/40), y0 + math.sin(i/5.0 + k)*26) for i in range(41)]
                 d.line(pts, fill=accent + (150,), width=5)
                 ex, ey = pts[-1]
                 d.polygon([(ex+16, ey), (ex-8, ey-11), (ex-8, ey+11)], fill=accent + (200,))
+        elif gid == "conveyor":
+            # thermohaline "great conveyor belt": cold salty water sinks at the
+            # pole (left), creeps along the bottom, and rises elsewhere (right) —
+            # a vertical circulation loop, distinct from the horizontal gyres above.
+            left, right = W*0.22, W*0.80
+            top_y, bot_y = H*0.20, H*0.82
+            rad = 46
+
+            def arrow(px, py, dx, dy, a):
+                # dx, dy: unit direction of travel; draws a small triangle at (px,py)
+                perp = (-dy, dx)
+                tip = (px + dx*14, py + dy*14)
+                base1 = (px - dx*8 + perp[0]*9, py - dy*8 + perp[1]*9)
+                base2 = (px - dx*8 - perp[0]*9, py - dy*8 - perp[1]*9)
+                d.polygon([tip, base1, base2], fill=accent + (a,))
+
+            # surface run (warm, flows toward the pole => right to left)
+            d.line([(left+rad, top_y), (right-rad, top_y)], fill=accent + (170,), width=6)
+            arrow(left+rad+34, top_y, -1, 0, 220)
+            # sinking limb at the pole (descending)
+            d.line([(left, top_y+rad), (left, bot_y-rad)], fill=accent + (205,), width=7)
+            arrow(left, bot_y-rad-30, 0, 1, 230)
+            d.ellipse([left-26, top_y-26, left+26, top_y+26], fill=(224, 232, 248, 235))  # cold dense water
+            # deep, slow bottom run (spreads away from the pole => left to right), faint
+            d.line([(left+rad, bot_y), (right-rad, bot_y)], fill=accent + (85,), width=4)
+            arrow(right-rad-34, bot_y, 1, 0, 150)
+            # rising limb (upwelling, ascending)
+            d.line([(right, bot_y-rad), (right, top_y+rad)], fill=accent + (205,), width=7)
+            arrow(right, top_y+rad+30, 0, -1, 230)
+            # rounded corners closing the loop into a racetrack
+            d.arc([left, top_y, left+2*rad, top_y+2*rad], 180, 270, fill=accent + (185,), width=6)
+            d.arc([right-2*rad, top_y, right, top_y+2*rad], 270, 360, fill=accent + (185,), width=6)
+            d.arc([right-2*rad, bot_y-2*rad, right, bot_y], 0, 90, fill=accent + (110,), width=4)
+            d.arc([left, bot_y-2*rad, left+2*rad, bot_y], 90, 180, fill=accent + (110,), width=4)
         elif gid == "pressure":
             for k in range(7):                                                     # inward arrows
                 yy = H*0.14 + k*H*0.12
@@ -1614,15 +1648,40 @@ def gen_guides():
                     lambda dd, x=x, y=y, r=r: dd.ellipse([x-r*1.8, y-r*1.8, x+r*1.8, y+r*1.8], fill=255),
                     accent, blur=10, alpha=210))
                 d.ellipse([x-r*0.45, y-r*0.45, x+r*0.45, y+r*0.45], fill=accent + (235,))
-        elif gid in ("snow", "migration"):
+        elif gid == "migration":
             for _ in range(46):
                 x = rnd.randint(0, W); y = rnd.randint(0, H); r = rnd.randint(2, 6)
                 d.ellipse([x-r, y-r, x+r, y+r], fill=accent + (rnd.randint(60, 150),))
-            if gid == "migration":
-                for k in range(7):
-                    x = W*0.10 + k*W*0.13
-                    d.line([(x, H*0.80), (x, H*0.22)], fill=accent + (130,), width=4)
-                    d.polygon([(x, H*0.16), (x-11, H*0.26), (x+11, H*0.26)], fill=accent + (190,))
+            for k in range(7):
+                x = W*0.10 + k*W*0.13
+                d.line([(x, H*0.80), (x, H*0.22)], fill=accent + (130,), width=4)
+                d.polygon([(x, H*0.16), (x-11, H*0.26), (x+11, H*0.26)], fill=accent + (190,))
+        elif gid == "snow":
+            # marine snow: a fall of clumped organic flakes drifting down through
+            # dark water — deliberately larger/irregular vs. the fine background
+            # speckle added by _snow() below, with a glow and drift-trail so they
+            # read as falling, and varied opacity for near/bright vs far/dim.
+            flake = (196, 214, 232)  # muted, slightly cooler than the pale accent
+            for _ in range(32):
+                cx = rnd.randint(int(W*0.04), int(W*0.96))
+                cy = rnd.randint(int(H*0.08), int(H*0.92))
+                near = rnd.random()                      # 0 = far/dim/small, 1 = near/bright/large
+                base_r = 4 + near*9
+                alpha = int(70 + near*150)
+                trail = 16 + near*26
+                d.line([(cx - trail*0.25, cy - trail), (cx, cy)],
+                       fill=flake + (int(alpha*0.4),), width=2)
+                if near > 0.3:
+                    img.alpha_composite(soft_glow((W, H),
+                        lambda dd, cx=cx, cy=cy, r=base_r: dd.ellipse(
+                            [cx-r*2.4, cy-r*2.4, cx+r*2.4, cy+r*2.4], fill=255),
+                        flake, blur=9, alpha=int(80 + near*100)))
+                for _b in range(rnd.randint(2, 4)):        # small cluster of touching blobs
+                    ang = rnd.uniform(0, 2*math.pi)
+                    dist = base_r * rnd.uniform(0.25, 0.85)
+                    bx, by = cx + math.cos(ang)*dist, cy + math.sin(ang)*dist
+                    br = base_r * rnd.uniform(0.55, 1.0)
+                    d.ellipse([bx-br, by-br, bx+br, by+br], fill=flake + (alpha,))
         elif gid == "whalefall":
             cx, cy = W*0.5, H*0.66
             d.ellipse([cx-330, cy-30, cx+330, cy+80], fill=(210, 214, 224, 60))
