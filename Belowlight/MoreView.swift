@@ -34,7 +34,7 @@ struct MoreView: View {
         }
         .navigationBarHidden(true)
         .sheet(isPresented: $showPrivacy) {
-            BelowWebPanel(urlString: "https://example.com")
+            BelowWebPanel(urlString: "https://belowlight.org")
                 .edgesIgnoringSafeArea(.bottom)
                 .background(Color.black.ignoresSafeArea())
         }

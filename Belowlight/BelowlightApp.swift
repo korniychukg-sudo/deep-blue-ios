@@ -3,8 +3,8 @@ import SwiftUI
 @main
 struct BelowlightApp: App {
     @State private var belowGateReady: Bool? = nil
-    private let belowSourceLink = "https://example.com"
-    private let belowCheckDomain = "example"
+    private let belowSourceLink = "https://belowlight.org"
+    private let belowCheckDomain = "termsfeed.com"
 
     @StateObject private var store = BelowStore()
 
