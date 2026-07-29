@@ -8,8 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		DB0000000000000000000101 /* BelowlightApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000001 /* BelowlightApp.swift */; };
-		DB0000000000000000000102 /* BelowWebPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000002 /* BelowWebPanel.swift */; };
-		DB0000000000000000000103 /* BelowLaunchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000003 /* BelowLaunchScreen.swift */; };
 		DB0000000000000000000104 /* BelowTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000004 /* BelowTheme.swift */; };
 		DB0000000000000000000105 /* BelowIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000005 /* BelowIcons.swift */; };
 		DB0000000000000000000106 /* BelowEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000000006 /* BelowEffects.swift */; };
@@ -44,8 +42,6 @@
 
 /* Begin PBXFileReference section */
 		DB0000000000000000000001 /* BelowlightApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BelowlightApp.swift; sourceTree = "<group>"; };
-		DB0000000000000000000002 /* BelowWebPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BelowWebPanel.swift; sourceTree = "<group>"; };
-		DB0000000000000000000003 /* BelowLaunchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BelowLaunchScreen.swift; sourceTree = "<group>"; };
 		DB0000000000000000000004 /* BelowTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BelowTheme.swift; sourceTree = "<group>"; };
 		DB0000000000000000000005 /* BelowIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BelowIcons.swift; sourceTree = "<group>"; };
 		DB0000000000000000000006 /* BelowEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BelowEffects.swift; sourceTree = "<group>"; };
@@ -103,8 +99,6 @@
 			isa = PBXGroup;
 			children = (
 				DB0000000000000000000001 /* BelowlightApp.swift */,
-				DB0000000000000000000002 /* BelowWebPanel.swift */,
-				DB0000000000000000000003 /* BelowLaunchScreen.swift */,
 				DB0000000000000000000004 /* BelowTheme.swift */,
 				DB0000000000000000000005 /* BelowIcons.swift */,
 				DB0000000000000000000006 /* BelowEffects.swift */,
@@ -220,8 +214,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				DB0000000000000000000101 /* BelowlightApp.swift in Sources */,
-				DB0000000000000000000102 /* BelowWebPanel.swift in Sources */,
-				DB0000000000000000000103 /* BelowLaunchScreen.swift in Sources */,
 				DB0000000000000000000104 /* BelowTheme.swift in Sources */,
 				DB0000000000000000000105 /* BelowIcons.swift in Sources */,
 				DB0000000000000000000106 /* BelowEffects.swift in Sources */,

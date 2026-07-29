@@ -34,9 +34,7 @@ struct MoreView: View {
         }
         .navigationBarHidden(true)
         .sheet(isPresented: $showPrivacy) {
-            BelowWebPanel(urlString: "https://belowlight.org")
-                .edgesIgnoringSafeArea(.bottom)
-                .background(Color.black.ignoresSafeArea())
+            BelowPrivacyView()
         }
         .sheet(isPresented: $showVessels) {
             VesselPickerView().environmentObject(store)
@@ -248,6 +246,51 @@ struct MoreView: View {
             .fill(Sea.card.opacity(0.7))
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .stroke(Sea.stroke.opacity(0.3), lineWidth: 1)))
+    }
+}
+
+// MARK: - Privacy
+
+private struct BelowPrivacyView: View {
+    @Environment(\.presentationMode) private var presentationMode
+
+    var body: some View {
+        NavigationView {
+            ZStack {
+                OceanBackdrop(colors: [Sea.deep, Sea.abyss, Sea.trench])
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 18) {
+                        policySection("Overview",
+                                      "Belowlight works entirely on your device. The app does not require an account, does not connect to the internet and does not send any information anywhere.")
+                        policySection("What is stored",
+                                      "Your discoveries, deepest dive, awards, optional height and weight, and settings are saved only in the app's private storage on this device. Nothing is uploaded or shared.")
+                        policySection("Analytics & tracking",
+                                      "Belowlight contains no analytics, no advertising and no third-party code that collects data. The app never tracks you across other apps or websites.")
+                        policySection("Your control",
+                                      "You can erase everything at any time with \"Reset Progress\" in About, or by deleting the app. Removing the app removes all of its data.")
+                    }
+                    .padding(16)
+                }
+            }
+            .navigationBarTitle("Privacy Policy", displayMode: .inline)
+            .navigationBarItems(trailing: Button("Done") {
+                presentationMode.wrappedValue.dismiss()
+            })
+        }
+        .navigationViewStyle(StackNavigationViewStyle())
+        .preferredColorScheme(.dark)
+    }
+
+    private func policySection(_ title: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.belowBody(15, .semibold))
+                .foregroundColor(Sea.ink)
+            Text(text)
+                .font(.belowBody(13))
+                .foregroundColor(Sea.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 
