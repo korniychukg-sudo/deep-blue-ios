@@ -1,4 +1,4 @@
-"""Deep Blue art generator — procedural deep-sea creatures, water-column zone
+"""Belowlight art generator — procedural deep-sea creatures, water-column zone
 backdrops, tab banners and the app icon. Pure-Python PIL (no numpy).
 
 Style: creatures read as softly lit, faintly bioluminescent silhouettes on a
@@ -10,7 +10,7 @@ Usage: python3 generate_art.py [--only <prefix>]
 import os, sys, math
 from PIL import Image, ImageDraw, ImageFilter
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Deep Blue")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Belowlight")
 OUT = os.path.join(ROOT, "Art")
 ICON_OUT = os.path.join(ROOT, "Assets.xcassets", "AppIcon.appiconset", "AppIcon-1024.png")
 os.makedirs(OUT, exist_ok=True)
@@ -1852,7 +1852,7 @@ def gen_icon():
 # ============================================================ MAIN
 
 if __name__ == "__main__":
-    print("Deep Blue art:")
+    print("Belowlight art:")
     gen_backdrops()
     gen_banners()
     gen_learn_banner()
